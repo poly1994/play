@@ -23,6 +23,8 @@ struct GameWebView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
         config.websiteDataStore = .default()
         config.suppressesIncrementalRendering = false
+        // The recorded voice is bundled as audio/<lang>-N.bin; the page reads it with XHR from file://.
+        config.preferences.setValue(true, forKey: "allowFileAccessFromFileURLs")
 
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = context.coordinator
@@ -86,6 +88,19 @@ struct GameWebView: UIViewRepresentable {
             windowFeatures: WKWindowFeatures
         ) -> WKWebView? {
             nil
+        }
+
+        /// 'Repetir conmigo' records the child's voice on the device (never uploaded).
+        /// Ask iOS for the mic (system prompt uses NSMicrophoneUsageDescription); never the camera.
+        @available(iOS 15.0, *)
+        func webView(
+            _ webView: WKWebView,
+            requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+            initiatedByFrame frame: WKFrameInfo,
+            type: WKMediaCaptureType,
+            decisionHandler: @escaping (WKPermissionDecision) -> Void
+        ) {
+            decisionHandler(type == .microphone ? .prompt : .deny)
         }
     }
 }

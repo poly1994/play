@@ -3,11 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Aprendo Jugando</string>
+	<string>Play Poly</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.education</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Para que tu hijo escuche su propia voz en «Repetir conmigo». La grabación se queda en el teléfono y no se sube a ningún lado.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
