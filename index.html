@@ -433,6 +433,26 @@ body.calm .reqb.on{transform:none}
 .frbtns{margin-top:10px}
 .big.pulse{box-shadow:0 0 0 4px #CFE6CF}
 .divv.done .mpics{opacity:.35}
+/* v1.2: 10 levels, Pintar, rainbow */
+button.lvl{border:0;background:transparent;padding:4px 0;cursor:pointer;font:inherit;color:inherit}
+.lvpick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 4px}
+.lvpick .lvb{min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:1.15rem;font-weight:800;color:inherit}
+.lvpick .lvb[aria-pressed="true"]{background:#DCEAF5;border-color:#8FB3D3}
+.lvpick .lvb:disabled{opacity:.45}
+.choices.n5,.choices.n6{grid-template-columns:1fr 1fr 1fr}
+.choices.n5 .choice,.choices.n6 .choice{min-height:120px}
+.choices.n5 .digit,.choices.n6 .digit{font-size:2.6rem}
+.choices.n5 .face,.choices.n6 .face{font-size:2.8rem}
+.mem.c4{grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.mem.dense .card{min-height:0}
+.mem.dense .fc{font-size:2rem}
+.objs.many{font-size:1.6rem;padding:8px}
+.ptbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);display:flex;justify-content:center;padding:8px;touch-action:none}
+.ptbox canvas{touch-action:none;display:block;border-radius:14px;background:#FFFDF9}
+.ptpal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 6px}
+.ptc{width:44px;height:44px;border-radius:50%;border:3px solid transparent;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ptc.on{border-color:#3D3A36;transform:scale(1.08)}
+.ptc.rain{background:conic-gradient(#D86A6A,#E8964F,#E8C84A,#6BA56B,#5A8FBF,#8B7BB8,#D86A6A);font-size:1.3rem}
 </style>
 </head>
 <body>
@@ -2078,6 +2098,39 @@ RUT.push([
  ["洗澡", "穿衣服"], ["おふろ", "きがえ"], ["목욕하기", "옷 입기"], ["الاستحمام", "ارتداء الملابس"], ["नहाना", "कपड़े पहनना"], ["Maligo", "Magbihis"]].forEach(function (p, li) {
   var T0 = TR[LO[li]]; if (T0 && T0.R && T0.R.length === 3) T0.R = T0.R.concat(p);
 });
+/* v1.2: 10 levels, no-repeat, Pintar + arcoíris. Order: es en pt fr de it zh ja ko ar hi tl */
+var TR10_ROWS = {
+g_paint: ["Pintar", "Coloring", "Pintar", "Coloriage", "Malen", "Colora", "涂色", "ぬりえ", "색칠하기", "تلوين", "रंग भरो", "Magkulay"],
+paintIntro: ["Toca un color y pinta el dibujo. Toca un espacio para rellenarlo.", "Pick a color and paint the picture. Tap a space to fill it.", "Toque uma cor e pinte o desenho. Toque um espaço para preencher.", "Choisis une couleur et peins le dessin. Touche une zone pour la remplir.", "Wähl eine Farbe und male das Bild aus. Tippe zum Füllen auf eine Fläche.", "Scegli un colore e colora il disegno. Tocca uno spazio per riempirlo.", "选一个颜色，给图画涂色。点一下空白处可以填满。", "いろを えらんで、ぬってね。くうはくを タッチすると ぬれるよ。", "색깔을 고르고 그림을 칠해요. 빈 곳을 눌러 채워요.", "اختر لونًا ولوّن الرسمة. المس مساحة لتعبئتها.", "एक रंग चुनो और तस्वीर रंगो। भरने के लिए खाली जगह पर टैप करो।", "Pumili ng kulay at pintahan ang drawing. I-tap ang isang lugar para punan ito."],
+paintRain: ["arcoíris", "rainbow", "arco-íris", "arc-en-ciel", "Regenbogen", "arcobaleno", "彩虹", "にじ", "무지개", "قوس قزح", "इंद्रधनुष", "bahaghari"],
+pickLv: ["Elige un nivel", "Pick a level", "Escolha um nível", "Choisis un niveau", "Wähl eine Stufe", "Scegli un livello", "选一关", "レベルを えらんでね", "레벨을 고르세요", "اختر مستوى", "एक स्तर चुनो", "Pumili ng antas"],
+qLetLower: ["Busca la letra chiquita de {x}", "Find the lowercase letter for {x}", "Encontre a letra minúscula de {x}", "Trouve la petite lettre de {x}", "Finde den kleinen Buchstaben zu {x}", "Trova la lettera minuscola di {x}", "找出{x}的小写", "{x}の ちいさい もじは どれ？", "{x}의 작은 글자를 찾아요", "ابحث عن الحرف الصغير لـ {x}", "{x} का छोटा अक्षर ढूँढो", "Hanapin ang maliit na letra ng {x}"],
+qLetUpper: ["Busca la letra grande de {x}", "Find the capital letter for {x}", "Encontre a letra maiúscula de {x}", "Trouve la grande lettre de {x}", "Finde den großen Buchstaben zu {x}", "Trova la lettera maiuscola di {x}", "找出{x}的大写", "{x}の おおきい もじは どれ？", "{x}의 큰 글자를 찾아요", "ابحث عن الحرف الكبير لـ {x}", "{x} का बड़ा अक्षर ढूँढो", "Hanapin ang malaking letra ng {x}"]
+};
+LO.forEach(function (l, li) { Object.keys(TR10_ROWS).forEach(function (k) { TR[l][k] = TR10_ROWS[k][li]; }); });
+/* drawing names: es en pt fr de it zh ja ko ar hi tl */
+var PAINT_NAMES = {
+sun: ["sol", "sun", "sol", "soleil", "Sonne", "sole", "太阳", "たいよう", "해", "شمس", "सूरज", "araw"],
+apple: ["manzana", "apple", "maçã", "pomme", "Apfel", "mela", "苹果", "りんご", "사과", "تفاحة", "सेब", "mansanas"],
+heart: ["corazón", "heart", "coração", "cœur", "Herz", "cuore", "心", "ハート", "하트", "قلب", "दिल", "puso"],
+balloon: ["globo", "balloon", "balão", "ballon", "Luftballon", "palloncino", "气球", "ふうせん", "풍선", "بالون", "गुब्बारा", "lobo"],
+star: ["estrella", "star", "estrela", "étoile", "Stern", "stella", "星星", "ほし", "별", "نجمة", "तारा", "bituin"],
+flower: ["flor", "flower", "flor", "fleur", "Blume", "fiore", "花", "はな", "꽃", "وردة", "फूल", "bulaklak"],
+house: ["casa", "house", "casa", "maison", "Haus", "casa", "房子", "おうち", "집", "بيت", "घर", "bahay"],
+car: ["carro", "car", "carro", "voiture", "Auto", "macchina", "汽车", "くるま", "자동차", "سيارة", "कार", "kotse"],
+cat: ["gato", "cat", "gato", "chat", "Katze", "gatto", "猫", "ねこ", "고양이", "قطة", "बिल्ली", "pusa"],
+fish: ["pez", "fish", "peixe", "poisson", "Fisch", "pesce", "鱼", "さかな", "물고기", "سمكة", "मछली", "isda"],
+tree: ["árbol", "tree", "árvore", "arbre", "Baum", "albero", "树", "き", "나무", "شجرة", "पेड़", "puno"],
+rainbow: ["arcoíris", "rainbow", "arco-íris", "arc-en-ciel", "Regenbogen", "arcobaleno", "彩虹", "にじ", "무지개", "قوس قزح", "इंद्रधनुष", "bahaghari"],
+boat: ["barco", "boat", "barco", "bateau", "Boot", "barca", "小船", "ボート", "배", "قارب", "नाव", "bangka"],
+bird: ["pájaro", "bird", "pássaro", "oiseau", "Vogel", "uccello", "鸟", "とり", "새", "طائر", "पंछी", "ibon"],
+butterfly: ["mariposa", "butterfly", "borboleta", "papillon", "Schmetterling", "farfalla", "蝴蝶", "ちょうちょ", "나비", "فراشة", "तितली", "paruparo"],
+icecream: ["helado", "ice cream", "sorvete", "glace", "Eis", "gelato", "冰淇淋", "アイスクリーム", "아이스크림", "آيس كريم", "आइसक्रीम", "sorbetes"],
+dog: ["perro", "dog", "cachorro", "chien", "Hund", "cane", "狗", "いぬ", "개", "كلب", "कुत्ता", "aso"],
+bus: ["autobús", "bus", "ônibus", "bus", "Bus", "autobus", "公交车", "バス", "버스", "حافلة", "बस", "bus"],
+starry: ["luna y estrellas", "moon and stars", "lua e estrelas", "lune et étoiles", "Mond und Sterne", "luna e stelle", "月亮和星星", "つきと ほし", "달과 별", "القمر والنجوم", "चाँद और तारे", "buwan at mga bituin"],
+castle: ["castillo", "castle", "castelo", "château", "Schloss", "castello", "城堡", "おしろ", "성", "قلعة", "किला", "kastilyo"]
+};
 (function () {
 "use strict";
 var KEY = "aprendoJugandoV2";
@@ -2117,7 +2170,8 @@ var GAMES = [
   { id: "clima", k: "g_wx", ic: "🌦️", c: "c-sky", kind: "voc", data: V_WX, sim: SIM_WX },
   { id: "donde", k: "g_where", ic: "📦", c: "c-sun", kind: "voc", data: V_POS },
   { id: "letras", k: "g_let", ic: "🔤", c: "c-mint", kind: "let" },
-  { id: "trazar", k: "g_trace", ic: "✍️", c: "c-sky", kind: "trace", nolv: true },
+  { id: "trazar", k: "g_trace", ic: "✍️", c: "c-sky", kind: "trace" },
+  { id: "pintar", k: "g_paint", ic: "🎨", c: "c-sun", kind: "paint" },
   { id: "opuestos", k: "g_opp", ic: "↔️", c: "c-lilac", kind: "opp", data: V_OPP },
   { id: "sonidos", k: "g_snd", ic: "👂", c: "c-rose", kind: "snd", data: V_SND, snd: true },
   { id: "familia", k: "g_fam", ic: "👨‍👩‍👧", c: "c-peach", kind: "voc", data: V_FAM, sim: SIM_FAM },
@@ -2139,7 +2193,7 @@ var SECTIONS = [
   { k: "sec_world", ic: "🌍", g: ["casa", "afuera", "inout", "donde", "clima", "animales", "vehiculos", "oficios"] },
   { k: "sec_things", ic: "🍎", g: ["frutas", "comida", "ropa"] },
   { k: "sec_me", ic: "💛", g: ["emociones", "mifamilia", "cuerpo", "acciones", "familia", "midia", "seguridad"] },
-  { k: "sec_think", ic: "🧩", g: ["letras", "trazar", "opuestos", "sonidos", "colores", "formas", "grupos", "memoria"] },
+  { k: "sec_think", ic: "🧩", g: ["letras", "trazar", "pintar", "opuestos", "sonidos", "colores", "formas", "grupos", "memoria"] },
   { k: "sec_rout", ic: "🪥", g: ["rutinas"] },
   { k: "sec_calm", ic: "🌿", g: ["calma"] }
 ];
@@ -4139,9 +4193,626 @@ function s6Texts() {
   [t("g_div"), t("g_trace")].forEach(P);
   return o;
 }
+
+/* ======================= v1.2: 10 levels, no-repeat bag, Pintar + arcoíris ======================= */
+var MAX_LV = 10;
+function capLv(g) { return (g && g.kind === "rep") ? 3 : MAX_LV; }
+var _lv = lv;
+lv = function (id) {
+  var s = _lv(id);
+  if (s.best == null || s.best < s.level) s.best = s.level;
+  var cap = capLv(gameById(id));
+  if (s.level > cap) s.level = cap;
+  if (s.best > cap) s.best = cap;
+  return s;
+};
+function numMax(level) { return [5, 7, 10, 12, 15, 15, 18, 20, 20, 20][Math.max(0, level - 1)] || 20; }
+nChoices = function (g) { return [2, 3, 4, 4, 5, 5, 6, 6, 6, 6][lv(g.id).level - 1] || 6; };
+
+/* shuffle-bag: don't reuse an item until the pool is mostly used; never the same as last */
+var BAGS = {};
+function bagTake(key, ids) {
+  ids = (ids || []).map(String);
+  var uniq = [], seen = {};
+  ids.forEach(function (id) { if (!seen[id]) { seen[id] = 1; uniq.push(id); } });
+  ids = uniq; if (!ids.length) return null;
+  var b = BAGS[key] || (BAGS[key] = { next: [], used: [], last: null }), live = {};
+  ids.forEach(function (id) { live[id] = 1; });
+  b.next = b.next.filter(function (id) { return live[id]; });
+  b.used = b.used.filter(function (id) { return live[id]; });
+  var known = {};
+  b.next.forEach(function (id) { known[id] = 1; });
+  b.used.forEach(function (id) { known[id] = 1; });
+  var missing = ids.filter(function (id) { return !known[id]; });
+  if (missing.length) b.next = b.next.concat(shuffle(missing));
+  if (!b.next.length) {
+    var rest = b.used.filter(function (id) { return id !== b.last; });
+    b.next = shuffle(rest.length ? rest : ids.slice());
+    b.used = (b.last && live[b.last] && rest.indexOf(b.last) < 0) ? [b.last] : [];
+  }
+  var i = (b.next[0] === b.last && b.next.length > 1) ? 1 : 0;
+  var pick = b.next.splice(i, 1)[0];
+  b.used.push(pick);
+  b.last = pick;
+  return pick;
+}
+function bagTry(key, make, idOf, poolSize) {
+  var b = BAGS[key] || (BAGS[key] = { next: [], used: [], last: null });
+  var cap = Math.max(2, (poolSize || 8) - 1);
+  if (b.used.length >= cap) b.used = b.last != null ? [b.last] : [];
+  var item, id, n = 0;
+  do { item = make(); id = String(idOf(item)); } while (n++ < 30 && (id === b.last || b.used.indexOf(id) >= 0));
+  if (id === b.last || b.used.indexOf(id) >= 0) {
+    b.used = b.last != null ? [b.last] : [];
+    n = 0;
+    do { item = make(); id = String(idOf(item)); } while (n++ < 30 && id === b.last);
+  }
+  if (b.used.indexOf(id) < 0) b.used.push(id);
+  b.last = id;
+  return item;
+}
+
+/* ---------- level picker ---------- */
+function levelPickerHTML(g) {
+  if (!g || g.nolv || g.kind === "calm") return "";
+  var st = lv(g.id), cap = capLv(g), h = '<div class="lvpick" id="lvpick" hidden role="group" aria-label="' + esc(t("pickLv")) + '">';
+  for (var n = 1; n <= cap; n++) {
+    h += '<button type="button" class="lvb" data-lv="' + n + '" aria-pressed="' + (n === st.level) + '"' + (n > st.best ? " disabled" : "") + ">" + (n > st.best ? "🔒" : n) + "</button>";
+  }
+  return h + "</div>";
+}
+var _topHTML = topHTML, _bindModes = bindModes, _reward = reward, _learnCount = learnCount;
+topHTML = function (g) {
+  var h = '<div class="gtitle"><span class="nm">' + icHTML(g.ic) + " " + esc(t(g.k)) + "</span>";
+  if (g.kind !== "calm" && !g.nolv) h += '<button type="button" class="lvl" id="lvl" aria-expanded="false" aria-haspopup="true">' + esc(t("level", { n: lv(g.id).level })) + " " + dotsHTML(g) + "</button>";
+  h += "</div>" + levelPickerHTML(g);
+  if (g.snd) h += '<button type="button" class="vsnd" id="vsnd" aria-pressed="' + vsndOn() + '">' + (vsndOn() ? "🔊 " : "🔇 ") + esc(t("vehSnd")) + "</button>";
+  if (g.kind !== "mem" && g.kind !== "trace" && g.kind !== "paint") h += '<div class="modes"><button type="button" data-mode="learn" aria-pressed="' + (V.mode === "learn") + '">' + (g.learnIc || "📖") + " " + esc(t(g.learnKey || "learn")) + '</button><button type="button" data-mode="play" aria-pressed="' + (V.mode === "play") + '">🎲 ' + esc(t("play")) + "</button></div>";
+  return h;
+};
+bindModes = function () {
+  _bindModes();
+  var g = V.game, lvl = document.getElementById("lvl"), pick = document.getElementById("lvpick");
+  if (!g || !lvl || !pick) return;
+  lvl.addEventListener("click", function () { var open = pick.hidden; pick.hidden = !open; lvl.setAttribute("aria-expanded", open); sfx("tap"); if (open) speak(t("pickLv")); });
+  onAll("[data-lv]", function (e) {
+    if (e.currentTarget.disabled) return;
+    var n = +e.currentTarget.getAttribute("data-lv"), st = lv(g.id);
+    if (n > st.best || n === st.level) { pick.hidden = true; return; }
+    sfx("tap"); st.level = n; st.prog = 0; save(); openGame(g.id, V.mode);
+  });
+};
+reward = function (g, stars, prog) {
+  S.stars += stars;
+  var st = lv(g.id), need = g.kind === "mem" ? NEED_MEM : NEED, cap = capLv(g), leveled = false;
+  st.prog += prog;
+  if (st.prog >= need) {
+    if (st.level < cap) { st.prog = 0; st.level++; if (st.best < st.level) st.best = st.level; leveled = true; }
+    else st.prog = need;
+  }
+  var newStk = null, target = Math.min(STK.length, Math.floor(S.stars / STARS_PER_STICKER));
+  if (target > S.stickers) { S.stickers = target; newStk = target - 1; }
+  save(); updHeader();
+  var l = document.getElementById("lvl"); if (l) l.innerHTML = esc(t("level", { n: st.level })) + " " + dotsHTML(g);
+  if (leveled) speak(t("levelUp", { n: st.level }), true);
+  if (newStk != null) setTimeout(function () { showSticker(newStk); }, 900);
+};
+learnCount = function (g) { return g.kind === "num" ? 20 : _learnCount(g); };
+
+/* ---------- math pools (levels 1-3 stay as before) ---------- */
+MOBJ = ["🍎", "⭐", "🐟", "🎈", "🌸", "🐥", "🍓", "🍪", "🍇", "⚽", "🦋", "🌻", "🍊", "🧁", "🦆", "🍀"];
+function mathPairs(kind, level) {
+  var out = [], a, b;
+  function add(a, b) { out.push(a + "," + b); }
+  if (kind === "add") {
+    if (level === 1) { for (a = 1; a <= 4; a++) for (b = 1; b <= 5 - a; b++) add(a, b); }
+    else if (level === 2) { for (a = 1; a <= 9; a++) for (b = 1; b <= 9; b++) if (a + b >= 4 && a + b <= 10) add(a, b); }
+    else if (level === 3) { for (a = 1; a <= 10; a++) for (b = 1; b <= 10; b++) if (a + b >= 9) add(a, b); }
+    else if (level === 4) { for (a = 2; a <= 12; a++) for (b = 2; b <= 12; b++) if (a + b >= 10 && a + b <= 15) add(a, b); }
+    else if (level === 5) { for (a = 3; a <= 12; a++) for (b = 3; b <= 12; b++) if (a + b >= 12 && a + b <= 16) add(a, b); }
+    else if (level === 6) { for (a = 4; a <= 14; a++) for (b = 3; b <= 14; b++) if (a + b >= 14 && a + b <= 18) add(a, b); }
+    else if (level === 7) { for (a = 5; a <= 15; a++) for (b = 4; b <= 15; b++) if (a + b >= 15 && a + b <= 20) add(a, b); }
+    else if (level === 8) { for (a = 6; a <= 15; a++) for (b = 5; b <= 14; b++) if (a + b >= 16 && a + b <= 20) add(a, b); }
+    else if (level === 9) { for (a = 7; a <= 16; a++) for (b = 5; b <= 13; b++) if (a + b >= 18 && a + b <= 20) add(a, b); }
+    else { for (a = 5; a <= 15; a++) for (b = 5; b <= 15; b++) if (a + b >= 12 && a + b <= 20) add(a, b); }
+  } else if (kind === "sub") {
+    if (level === 1) { for (a = 2; a <= 5; a++) for (b = 1; b <= a - 1; b++) add(a, b); }
+    else if (level === 2) { for (a = 3; a <= 10; a++) for (b = 1; b <= a; b++) add(a, b); }
+    else if (level === 3) { for (a = 8; a <= 20; a++) for (b = 1; b <= Math.min(10, a); b++) add(a, b); }
+    else if (level === 4) { for (a = 8; a <= 15; a++) for (b = 2; b <= Math.min(8, a - 1); b++) add(a, b); }
+    else if (level === 5) { for (a = 10; a <= 16; a++) for (b = 2; b <= Math.min(10, a - 1); b++) add(a, b); }
+    else if (level === 6) { for (a = 12; a <= 18; a++) for (b = 3; b <= Math.min(12, a - 1); b++) add(a, b); }
+    else if (level === 7) { for (a = 14; a <= 20; a++) for (b = 4; b <= Math.min(12, a - 1); b++) add(a, b); }
+    else if (level === 8) { for (a = 15; a <= 20; a++) for (b = 5; b <= Math.min(15, a - 1); b++) add(a, b); }
+    else if (level === 9) { for (a = 16; a <= 20; a++) for (b = 6; b <= Math.min(15, a - 1); b++) add(a, b); }
+    else { for (a = 18; a <= 20; a++) for (b = 5; b <= a - 1; b++) add(a, b); }
+  } else if (kind === "div") {
+    var bb, cc, b1, b2, c1, c2, capA;
+    if (level === 1) { b1 = 2; b2 = 2; c1 = 1; c2 = 3; capA = 6; }
+    else if (level === 2) { b1 = 2; b2 = 3; c1 = 1; c2 = 4; capA = 12; }
+    else if (level === 3) { b1 = 2; b2 = 5; c1 = 1; c2 = 5; capA = 15; }
+    else if (level === 4) { b1 = 2; b2 = 4; c1 = 2; c2 = 6; capA = 24; }
+    else if (level === 5) { b1 = 2; b2 = 5; c1 = 2; c2 = 7; capA = 28; }
+    else if (level === 6) { b1 = 2; b2 = 5; c1 = 3; c2 = 8; capA = 32; }
+    else if (level === 7) { b1 = 2; b2 = 5; c1 = 4; c2 = 9; capA = 36; }
+    else if (level === 8) { b1 = 2; b2 = 5; c1 = 5; c2 = 10; capA = 40; }
+    else if (level === 9) { b1 = 3; b2 = 5; c1 = 6; c2 = 10; capA = 50; }
+    else { b1 = 2; b2 = 5; c1 = 7; c2 = 10; capA = 50; }
+    for (bb = b1; bb <= b2; bb++) for (cc = c1; cc <= c2; cc++) if (bb * cc <= capA) add(bb * cc, bb);
+  } else {
+    if (level === 1) { for (a = 2; a <= 3; a++) for (b = 1; b <= 2; b++) add(a, b); }
+    else if (level === 2) { for (a = 2; a <= 5; a++) for (b = 1; b <= 5; b++) add(a, b); }
+    else if (level === 3) { for (a = 2; a <= 10; a++) for (b = 2; b <= 10; b++) add(a, b); }
+    else if (level === 4) { for (a = 2; a <= 10; a++) for (b = 2; b <= 6; b++) add(a, b); }
+    else if (level === 5) { for (a = 2; a <= 10; a++) for (b = 5; b <= 7; b++) add(a, b); }
+    else if (level === 6) { for (a = 2; a <= 10; a++) for (b = 6; b <= 8; b++) add(a, b); }
+    else if (level === 7) { for (a = 2; a <= 10; a++) for (b = 7; b <= 9; b++) add(a, b); }
+    else if (level === 8) { for (a = 5; a <= 10; a++) for (b = 5; b <= 10; b++) add(a, b); }
+    else if (level === 9) { for (a = 6; a <= 10; a++) for (b = 6; b <= 10; b++) add(a, b); }
+    else { for (a = 7; a <= 10; a++) for (b = 7; b <= 10; b++) add(a, b); }
+  }
+  return out;
+}
+genMath = function (kind, level) {
+  var p = bagTake("math:" + kind + ":" + level, mathPairs(kind, level)).split(",");
+  var a = +p[0], b = +p[1], c = kind === "add" ? a + b : kind === "sub" ? a - b : kind === "div" ? a / b : a * b;
+  return { a: a, b: b, c: c, kind: kind, level: level, obj: bagTake("mobj:" + kind, MOBJ) };
+};
+mathOpts = function (f) {
+  var c = f.c, cand = [c + 1, c - 1, c + 2, c - 2, c + 3, c - 3];
+  if (f.kind === "mul" || f.kind === "div") cand = cand.concat([c + f.b, c - f.b, c + f.a, c - f.a, f.a, f.b]);
+  var seen = {}, near = [], min = f.kind === "div" ? 1 : 0;
+  cand.forEach(function (x) { if (x >= min && x !== c && !seen[x]) { seen[x] = 1; near.push(x); } });
+  var n = (f.level != null ? f.level : (V.game ? lv(V.game.id).level : 1)) >= 6 ? 4 : 3;
+  var first = shuffle(near), opts = [c];
+  for (var i = 0; i < first.length && opts.length < n; i++) opts.push(first[i]);
+  while (opts.length < n) { var x = c + opts.length + 1; if (opts.indexOf(x) < 0) opts.push(x); else break; }
+  return shuffle(opts);
+};
+
+/* ---------- memory: more pairs by level, varied sets ---------- */
+newMemory = function () {
+  var g = V.game, level = lv(g.id).level, pairs = [2, 3, 3, 4, 4, 5, 6, 6, 8, 8][level - 1] || 8;
+  var pool = level <= 2 ? (V.qn % 2 ? range(8) : range(8).map(function (x) { return x + 8; })) : range(STK.length);
+  var set = bagTry("mem:" + level, function () { return shuffle(pool).slice(0, pairs); }, function (p) { return p.slice().sort().join(","); }, Math.max(4, Math.floor(pool.length / pairs)));
+  V.qn++;
+  var cards = shuffle(set.concat(set)), cols = pairs <= 2 ? "c2" : pairs <= 3 ? "c3" : "c4";
+  V.mem = { cards: cards, up: [], done: {}, lock: false, found: 0, pairs: pairs };
+  var h = topHTML(g) + heroHTML(true) + '<div class="mem ' + cols + (pairs >= 8 ? " dense" : "") + '" id="mem">';
+  cards.forEach(function (c, i) {
+    h += '<button type="button" class="card" data-i="' + i + '" aria-label="?"><span class="in"><span class="fc bk" aria-hidden="true">⭐</span><span class="fc fr">' + STK[c] + "</span></span></button>";
+  });
+  h += '</div><button type="button" class="big primary next" id="nx" hidden>' + esc(t("next")) + "</button>";
+  screenEl.innerHTML = h;
+  V.bubble = t("memIntro"); bindHero(); speak(V.bubble); bindModes();
+  var cs = screenEl.querySelectorAll(".card"); for (var i = 0; i < cs.length; i++) cs[i].addEventListener("click", onCard);
+  document.getElementById("nx").addEventListener("click", function () { sfx("tap"); newMemory(); });
+};
+
+/* ---------- wrap question pickers so items don't repeat ---------- */
+var _newQuestion = newQuestion;
+newQuestion = function () {
+  var g = V.game;
+  if (g && g.kind === "num") {
+    var max = numMax(lv(g.id).level);
+    V.answered = false; V.wrong = 0; V.qn++;
+    var correct = +bagTake("num:" + lv(g.id).level, range(max).map(function (x) { return x + 1; }));
+    var k = nChoices(g), pool = shuffle(range(max).map(function (x) { return x + 1; }).filter(function (x) { return x !== correct; }));
+    V.q = { correct: correct, opts: shuffle([correct].concat(pool.slice(0, k - 1))), prompt: t("howMany"), obj: bagTake("numobj", OBJ) };
+    V.last = correct;
+    return renderPlay();
+  }
+  if (g && (g.kind === "emo" || g.kind === "col" || g.kind === "sha" || g.kind === "ani")) {
+    var k2 = nChoices(g), correct2 = +bagTake(g.id + ":" + lv(g.id).level, range(g.n));
+    V.answered = false; V.wrong = 0; V.qn++;
+    var others = shuffle(range(g.n).filter(function (x) { return x !== correct2; }));
+    var opts = shuffle([correct2].concat(others.slice(0, k2 - 1))), name = itemName(g.kind, correct2), pr;
+    if (g.kind === "emo") pr = t("qEmo", { x: name });
+    else if (g.kind === "col") pr = t("qCol", { x: name });
+    else if (g.kind === "sha") pr = t("qSha", { x: name });
+    else pr = (V.qn % 2) ? t("qAni", { s: L().AS[correct2] }) : t("qAniName", { x: name });
+    V.q = { correct: correct2, opts: opts, prompt: pr };
+    V.last = correct2;
+    return renderPlay();
+  }
+  return _newQuestion();
+};
+
+var _genGroup = genGroup;
+genGroup = function (level) {
+  if (level <= 3) {
+    var q0 = bagTry("grp:" + level, function () { return _genGroup(level); }, function (q) {
+      return q.mode + ":" + (q.cat != null ? q.cat : "") + ":" + (q.cats ? q.cats.join(",") : "") + ":" + (q.list ? q.list.map(function (x) { return x.e; }).join("") : (q.items || []).join(""));
+    }, 16);
+    return q0;
+  }
+  if (level === 4 || level === 5) {
+    var cat; var q = bagTry("grp:" + level, function () {
+      var c = rnd(0, GRP.length - 1), items = shuffle(GRP[c]).slice(0, level === 5 ? 5 : 4);
+      var others = shuffle(range(GRP.length).filter(function (x) { return x !== c && !grpConflict(x, c); })).slice(0, 3);
+      return { mode: "what", cat: c, items: items, opts: shuffle([c].concat(others)), correct: c, prompt: t("grpWhat") };
+    }, function (x) { return "w:" + x.cat; }, GRP.length);
+    return q;
+  }
+  if (level === 6 || level === 8) {
+    return bagTry("grp:" + level, function () {
+      var ab = twoCats(), its = [];
+      if (level === 8) { var c3; do { c3 = rnd(0, GRP.length - 1); } while (ab.indexOf(c3) >= 0 || grpConflict(c3, ab[0]) || grpConflict(c3, ab[1])); ab.push(c3); }
+      ab.forEach(function (c) { shuffle(GRP[c]).slice(0, level === 8 ? 3 : 4).forEach(function (e) { its.push({ e: e, c: c }); }); });
+      return { mode: "sort", cats: ab, items: shuffle(its), placed: 0, sel: -1, correct: -1, prompt: t("grpSort") };
+    }, function (x) { return "s:" + x.cats.slice().sort().join(","); }, 20);
+  }
+  return bagTry("grp:" + level, function () {
+    var p = twoCats(), n = level >= 9 ? 5 : 4, main = shuffle(GRP[p[0]]).slice(0, n - 1), odd = GRP[p[1]][rnd(0, GRP[p[1]].length - 1)];
+    var list = shuffle(main.map(function (e) { return { e: e, c: p[0] }; }).concat([{ e: odd, c: p[1] }]));
+    var ci = 0; list.forEach(function (x, i) { if (x.c === p[1]) ci = i; });
+    return { mode: "odd", cat: p[0], list: list, opts: range(n), correct: ci, prompt: t("grpOdd") };
+  }, function (x) { return "o:" + x.cat + ":" + x.list.map(function (i) { return i.e; }).join(""); }, 20);
+};
+
+var _genRutQ = genRutQ;
+genRutQ = function (level) {
+  if (level <= 3) return bagTry("rut:" + level, function () { return _genRutQ(level); }, function (q) { return q.mode === "order" ? q.target.map(function (c) { return c.key; }).join(",") : String(q.correct); }, 16);
+  if (level === 4 || level === 5) {
+    return bagTry("rut:" + level, function () {
+      var r = rnd(0, RUT.length - 1), steps = RUT[r], k = rnd(0, steps.length - 2), ans = r * 100 + k + 1;
+      var others = shuffle(range(steps.length).filter(function (x) { return x !== k + 1 && x !== k; })).slice(0, level === 5 ? 3 : 2).map(function (x) { return r * 100 + x; });
+      var op2 = shuffle([ans].concat(others)), html2 = {}, names2 = {};
+      op2.forEach(function (v) { var row = RUT[Math.floor(v / 100)][v % 100]; html2[v] = icon(row[0], "chi") + '<span class="cl">' + esc(rowText(row)) + "</span>"; names2[v] = rowText(row); });
+      var top = '<div class="sched" aria-hidden="true">' + steps.slice(0, k + 1).map(function (row, i) { return '<span class="sch' + (i === k ? " cur" : " done") + '">' + icon(row[0]) + "</span>"; }).join("") + '<span class="sch qm">?</span></div>';
+      return { correct: ans, opts: op2, html: html2, names: names2, top: top, prompt: sentJoin(rowText(steps[k]), t("rutNext")), extra: rowText(steps[k + 1]) };
+    }, function (q) { return String(q.correct); }, 20);
+  }
+  return bagTry("rut:" + level, function () {
+    var r = rnd(0, RUT.length - 1), steps = RUT[r], len = Math.min(steps.length, level >= 8 ? steps.length : 5);
+    var s = rnd(0, steps.length - len), target = [];
+    for (var i = s; i < s + len; i++) target.push(stepCard(r, i));
+    var raw = target.slice();
+    if (level >= 7) {
+      var d = (s > 0 ? s - 1 : s + len);
+      if (d >= 0 && d < steps.length && d < s || d >= s + len) raw.push(stepCard(r, d));
+    }
+    return { mode: "order", target: target, raw: raw, pool: null, final: t("rutDone"), prompt: t("rutOrder") };
+  }, function (q) { return q.target.map(function (c) { return c.key; }).join(","); }, 20);
+};
+
+var _genAacQ = genAacQ;
+genAacQ = function (level) {
+  if (level <= 3) return bagTry("aac:" + level, function () { return _genAacQ(level); }, function (q) { return q.final; }, 24);
+  var q = _genAacQ(3);
+  var extra = 1 + Math.min(3, level - 3);
+  for (var i = 0; i < extra; i++) {
+    var d, guard = 0;
+    do { d = { t: "o", tab: Math.random() < 0.5 ? "food" : "things", i: rnd(0, AAC_FOOD.length - 1) }; if (d.tab === "things") d.i = rnd(0, AAC_THINGS.length - 1); } while (guard++ < 20 && q.raw.some(function (c) { return c.t === d.t && c.tab === d.tab && c.i === d.i; }));
+    q.raw.push(d);
+  }
+  return q;
+};
+
+var _genFrQ = genFrQ;
+genFrQ = function (level) {
+  if (level <= 3) return bagTry("fr:" + level + ":" + S.lang, function () { return _genFrQ(level); }, function (q) { return q.final; }, FR6[level - 1].length);
+  return bagTry("fr:" + level + ":" + S.lang, function () {
+    var poolSn = level >= 8 ? FR6[2].slice() : level >= 6 ? FR6[1].concat(FR6[2]) : FR6[0].concat(FR6[1]).concat(FR6[2]);
+    var sn = poolSn[rnd(0, poolSn.length - 1)];
+    var target = frOrder(sn).map(function (i) { return frCard(sn.c[i]); });
+    var raw = target.map(function (c) { return { html: c.html, say: c.say, key: c.key }; });
+    var nD = Math.min(4, 1 + Math.floor((level - 3) / 2)), keys = target.map(function (c) { return c.key; });
+    FR6.forEach(function (lvl) { lvl.forEach(function (s2) { s2.c.forEach(function (c) { var x = frCard(c); if (keys.indexOf(x.key) < 0) keys.push(x.key); }); }); });
+    var cand = [];
+    FR6.forEach(function (lvl) { lvl.forEach(function (s2) { s2.c.forEach(function (c) { var x = frCard(c); if (raw.every(function (r) { return r.key !== x.key; })) cand.push(x); }); }); });
+    shuffle(cand).slice(0, nD).forEach(function (x) { raw.push(x); });
+    var sentence = frText(sn);
+    return { mode: "order", target: target, pool: null, raw: raw, final: sentence, prompt: t("aacBuild", { x: sentence }) };
+  }, function (q) { return q.final; }, 28);
+};
+
+var _genVocQ = genVocQ;
+genVocQ = function (g, level) {
+  var n = g.kind === "io" ? IO_LIST.length : g.kind === "let" ? letList().length : g.kind === "opp" ? g.data.length / 2 : g.data.length;
+  if (g.kind === "let") {
+    var c = +bagTake("let:" + S.lang + ":" + level, range(n));
+    var k = nChoices(g), opts = shuffle([c].concat(pickOthers(n, c, k - 1)));
+    var q = { correct: c, opts: opts, prompt: t("qLetter", { x: vocSay(c) }), extra: vocSay(c), lastKey: c };
+    letStartQ(q, c, level);
+    if (isLatin() && level >= 5 && S.lang !== "zh" && Math.random() < 0.7) {
+      var lower = Math.random() < 0.5, ch = letList()[c];
+      q.html = {}; q.names = {};
+      q.opts.forEach(function (v) { var x = letList()[v]; q.html[v] = '<span class="digit let">' + esc(lower ? x.toLowerCase() : x) + "</span>"; q.names[v] = x; });
+      q.prompt = t(lower ? "qLetLower" : "qLetUpper", { x: lower ? ch : ch.toLowerCase() });
+      q.extra = t("letFor", { l: ch, w: (letWords() && letWords()[c] ? letWords()[c].w : ch) });
+    }
+    return q;
+  }
+  if (g.kind === "day" && level >= 4) {
+    var len = Math.min(g.data.length, level >= 8 ? 6 : 5);
+    var s0 = +bagTake("day:" + level, range(g.data.length - len + 1));
+    s0 = +s0;
+    if (level === 4 || level === 5) {
+      var kk = Math.min(s0, g.data.length - 2), ans = kk + 1, op2 = shuffle([ans].concat(pickOthers(g.data.length, ans, level >= 5 ? 3 : 2, [kk]))), html = {}, names = {};
+      op2.forEach(function (v) { html[v] = icon(g.data[v][0], "chi") + '<span class="cl">' + esc(rowText(g.data[v])) + "</span>"; names[v] = rowText(g.data[v]); });
+      var from = Math.max(0, kk - 3), top = '<div class="sched" aria-hidden="true">';
+      for (var si = from; si <= kk; si++) top += '<span class="sch' + (si === kk ? " cur" : " done") + '">' + icon(g.data[si][0]) + "</span>";
+      top += '<span class="sch qm">?</span></div>';
+      return { correct: ans, opts: op2, html: html, names: names, top: top, lastKey: kk, prompt: sentJoin(cap(rowText(g.data[kk])), t("rutNext")), extra: cap(rowText(g.data[ans])) };
+    }
+    var target = [];
+    for (var di = s0; di < s0 + len; di++) target.push({ html: icon(g.data[di][0]) + '<span class="cl">' + esc(rowText(g.data[di])) + "</span>", say: rowSpeech(g.data[di]), key: "d" + di });
+    return { mode: "order", target: target, raw: target.slice(), pool: null, final: t("dayDone"), prompt: t("dayOrder") };
+  }
+  return bagTry(g.id + ":" + level, function () { return _genVocQ(g, level); }, function (q) { return String(q.lastKey != null ? q.lastKey : q.correct); }, n);
+};
+
+/* Trazar: levels (was unleveled) */
+var _trList = trList;
+trList = function () {
+  var level = lv("trazar").level, all = _trList();
+  if (V.tr.set === "num") return range(10).map(function (i) { return String(i + 1); });
+  if (!isLatin()) return all.slice(0, Math.min(all.length, [6, 10, 14, 18, all.length, all.length, all.length, all.length, all.length, all.length][level - 1] || all.length));
+  var easy = ["A", "O", "I", "L", "T", "C", "U", "V", "H", "E", "F", "P", "B", "D", "R", "M", "N", "S", "J", "K", "X", "Y", "Z", "G", "Q", "W", "Ñ"];
+  var n = [6, 10, 14, 18, 22, all.length, all.length, all.length, all.length, all.length][level - 1] || all.length;
+  var out = easy.filter(function (ch) { return all.indexOf(ch) >= 0; }).slice(0, n);
+  all.forEach(function (ch) { if (out.indexOf(ch) < 0 && out.length < n) out.push(ch); });
+  return out;
+};
+
+/* ---------- Pintar (coloring) + rainbow brush / fill ---------- */
+var PAINT_ORDER = ["sun", "apple", "heart", "balloon", "star", "flower", "house", "car", "cat", "fish", "tree", "rainbow", "boat", "bird", "butterfly", "icecream", "dog", "bus", "starry", "castle"];
+function paintUnlock(level) { return [4, 6, 8, 10, 12, 14, 16, 18, 19, 20][Math.max(0, level - 1)] || PAINT_ORDER.length; }
+function paintName(id) { var r = PAINT_NAMES[id]; return r ? (r[lix()] || r[1]) : id; }
+var PAINT_COLS = ["#D86A6A", "#E8964F", "#E8C84A", "#6BA56B", "#5A8FBF", "#8B7BB8", "#EEA0B6", "#8A6542", "#3D3A36", "#FFFFFF"];
+S5.paint = function (g) {
+  if (!V.pt) V.pt = { id: null, col: PAINT_COLS[0], rain: false, hue: 0 };
+  var n = paintUnlock(lv(g.id).level), pool = PAINT_ORDER.slice(0, n);
+  if (!V.pt.id || pool.indexOf(V.pt.id) < 0) V.pt.id = bagTake("paint:" + lv(g.id).level, pool);
+  renderPaint(g, true);
+};
+function renderPaint(g, intro) {
+  g = g || V.game; var P = V.pt, name = paintName(P.id);
+  var h = topHTML(g) + heroHTML(true);
+  h += '<div class="ptbox" id="ptbox"><canvas id="ptc" aria-label="' + esc(name) + '"></canvas></div>';
+  h += '<div class="ptpal" role="group" aria-label="' + esc(t("g_col")) + '">';
+  PAINT_COLS.forEach(function (c, i) {
+    h += '<button type="button" class="ptc' + (!P.rain && P.col === c ? " on" : "") + '" data-col="' + c + '" aria-label="' + esc((L().C && L().C[i]) || c) + '" style="background:' + c + (c === "#FFFFFF" ? ";border-color:#C9C0B4" : "") + '"></button>';
+  });
+  h += '<button type="button" class="ptc rain' + (P.rain ? " on" : "") + '" id="ptRain" aria-label="' + esc(t("paintRain")) + '">🌈</button></div>';
+  h += '<div class="repbtns trbtns"><button type="button" class="big" id="tListen">🔊 ' + esc(t("repListen")) + '</button><button type="button" class="big" id="tClr">🧽 ' + esc(t("trClear")) + '</button><button type="button" class="big primary" id="tNext">' + esc(t("next")) + "</button></div>";
+  screenEl.innerHTML = h;
+  V.bubble = intro ? t("paintIntro") : cap(name); bindHero(); bindModes();
+  if (intro) { speak(t("paintIntro")); speak(cap(name), true); } else speak(cap(name));
+  paintSetup(P.id);
+  onAll("[data-col]", function (e) { sfx("tap"); P.rain = false; P.col = e.currentTarget.getAttribute("data-col"); paintPal(); speak((L().C && L().C[PAINT_COLS.indexOf(P.col)]) || ""); });
+  on("ptRain", "click", function () { sfx("tap"); P.rain = true; paintPal(); speak(t("paintRain")); });
+  on("tListen", "click", function () { sfx("tap"); speak(cap(name)); });
+  on("tClr", "click", function () { sfx("tap"); paintSetup(P.id); });
+  on("tNext", "click", function () { sfx("tap"); var st = lv(g.id); if (st.level < capLv(g) || st.best >= capLv(g)) { /* stay */ } reward(g, 1, 1); P.id = bagTake("paint:" + lv(g.id).level, PAINT_ORDER.slice(0, paintUnlock(lv(g.id).level))); renderPaint(g, false); });
+}
+function paintPal() {
+  var P = V.pt, bs = screenEl.querySelectorAll("[data-col]");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", !P.rain && bs[i].getAttribute("data-col") === P.col);
+  var r = document.getElementById("ptRain"); if (r) r.classList.toggle("on", !!P.rain);
+}
+var PTC = null;
+function paintSetup(id) {
+  var cv = document.getElementById("ptc"), box = document.getElementById("ptbox"); if (!cv || !box) return;
+  var W = Math.max(260, Math.min(420, box.clientWidth || 340)), H = Math.round(W * 0.92), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  var ink = document.createElement("canvas"); ink.width = W; ink.height = H;
+  var line = document.createElement("canvas"); line.width = W; line.height = H;
+  var lx = line.getContext("2d");
+  lx.strokeStyle = "#3D3A36"; lx.fillStyle = "#3D3A36"; lx.lineWidth = Math.max(7, W / 32); lx.lineCap = "round"; lx.lineJoin = "round";
+  (PAINT_DRAW[id] || PAINT_DRAW.sun)(lx, W, H);
+  PTC = { cv: cv, W: W, H: H, dpr: dpr, ink: ink, line: line, drawing: false, last: null, moved: 0, hue: V.pt.hue || 0 };
+  paintBlit();
+  var pos = function (e) { var r = cv.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H]; };
+  cv.onpointerdown = function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} PTC.drawing = true; PTC.moved = 0; PTC.last = pos(e); };
+  cv.onpointermove = function (e) {
+    if (!PTC.drawing) return; e.preventDefault();
+    var p = pos(e), d = Math.hypot(p[0] - PTC.last[0], p[1] - PTC.last[1]); PTC.moved += d;
+    if (PTC.moved > 5) paintStroke(PTC.last, p, d);
+    PTC.last = p;
+  };
+  var up = function () { if (!PTC.drawing) return; PTC.drawing = false; if (PTC.moved < 8 && PTC.last) paintFill(PTC.last[0] | 0, PTC.last[1] | 0); };
+  cv.onpointerup = up; cv.onpointercancel = up; cv.onpointerleave = up;
+}
+function paintBlit() {
+  var T = PTC, x = T.cv.getContext("2d");
+  x.setTransform(T.dpr, 0, 0, T.dpr, 0, 0);
+  x.fillStyle = "#FFFDF9"; x.fillRect(0, 0, T.W, T.H);
+  x.drawImage(T.ink, 0, 0);
+  x.drawImage(T.line, 0, 0);
+}
+function paintColor(d) {
+  var P = V.pt;
+  if (!P.rain) return P.col;
+  PTC.hue = (PTC.hue + (d || 8) * 2) % 360; V.pt.hue = PTC.hue;
+  return "hsl(" + Math.round(PTC.hue) + ",85%,55%)";
+}
+function paintStroke(a, b, dist) {
+  var T = PTC, ix = T.ink.getContext("2d");
+  ix.strokeStyle = paintColor(dist); ix.lineWidth = Math.max(16, T.W / 18); ix.lineCap = "round"; ix.lineJoin = "round";
+  ix.beginPath(); ix.moveTo(a[0], a[1]); ix.lineTo(b[0] + 0.01, b[1]); ix.stroke();
+  paintBlit();
+}
+function paintIsLine(line, i) { return line[i + 3] > 120; }
+function paintFill(x, y) {
+  var T = PTC, W = T.W, H = T.H;
+  if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) return;
+  var lx = T.line.getContext("2d").getImageData(0, 0, W, H).data;
+  if (paintIsLine(lx, (y * W + x) * 4)) return;
+  var ix = T.ink.getContext("2d"), img = ix.getImageData(0, 0, W, H), d = img.data;
+  var start = (y * W + x) * 4, sr = d[start], sg = d[start + 1], sb = d[start + 2], sa = d[start + 3];
+  function same(i) { return d[i] === sr && d[i + 1] === sg && d[i + 2] === sb && d[i + 3] === sa; }
+  var stack = [x, y], seen = new Uint8Array(W * H), cells = [];
+  while (stack.length) {
+    var cy = stack.pop(), cx = stack.pop(), idx = cy * W + cx;
+    if (cx < 0 || cy < 0 || cx >= W || cy >= H || seen[idx]) continue;
+    var i = idx * 4; if (paintIsLine(lx, i) || !same(i)) continue;
+    seen[idx] = 1; cells.push(idx);
+    stack.push(cx + 1, cy, cx - 1, cy, cx, cy + 1, cx, cy - 1);
+  }
+  var hitsCorner = seen[0] || seen[W-1] || seen[(H-1)*W] || seen[(H-1)*W+(W-1)];
+  if (cells.length < 8 || hitsCorner || cells.length > W * H * 0.8) return;
+  var P = V.pt;
+  if (P.rain) {
+    var minX = W, maxX = 0, minY = H, maxY = 0;
+    cells.forEach(function (idx) { var cx = idx % W, cy = (idx / W) | 0; if (cx < minX) minX = cx; if (cx > maxX) maxX = cx; if (cy < minY) minY = cy; if (cy > maxY) maxY = cy; });
+    var span = Math.max(1, maxX - minX, maxY - minY);
+    cells.forEach(function (idx) {
+      var cx = idx % W, cy = (idx / W) | 0, t = ((cx - minX) + (cy - minY) * 0.35) / span, i = idx * 4;
+      var hsl = Math.round(t * 300);
+      var c = paintHsl(hsl, 85, 55);
+      d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+    });
+  } else {
+    var c = paintParse(P.col);
+    cells.forEach(function (idx) { var i = idx * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; });
+  }
+  ix.putImageData(img, 0, 0); paintBlit();
+}
+function paintHsl(h, s, l) {
+  s /= 100; l /= 100; var a = s * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12; return l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1); };
+  return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
+}
+function paintParse(col) {
+  if (col.charAt(0) === "#") { var n = parseInt(col.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  return [200, 80, 80];
+}
+
+/* line-art drawings (stroke only, closed regions for fill) */
+function PAarc(x, cx, cy, r, a0, a1) { x.beginPath(); x.arc(cx, cy, r, a0, a1); x.stroke(); }
+function PAell(x, cx, cy, rx, ry) { x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); x.stroke(); }
+var PAINT_DRAW = {
+  sun: function (x, W, H) {
+    var c = W * 0.5, d = H * 0.5, r = Math.min(W, H) * 0.22;
+    PAell(x, c, d, r, r);
+    for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; x.beginPath(); x.moveTo(c + Math.cos(a) * r * 1.25, d + Math.sin(a) * r * 1.25); x.lineTo(c + Math.cos(a) * r * 1.7, d + Math.sin(a) * r * 1.7); x.stroke(); }
+  },
+  apple: function (x, W, H) {
+    var c = W * 0.5, d = H * 0.55; PAell(x, c, d, W * 0.22, H * 0.24);
+    x.beginPath(); x.moveTo(c, d - H * 0.22); x.quadraticCurveTo(c + W * 0.04, d - H * 0.38, c + W * 0.1, d - H * 0.4); x.stroke();
+    x.beginPath(); x.moveTo(c + W * 0.06, d - H * 0.2); x.quadraticCurveTo(c + W * 0.2, d - H * 0.28, c + W * 0.18, d - H * 0.12); x.stroke();
+  },
+  heart: function (x, W, H) {
+    var c = W * 0.5, d = H * 0.38;
+    x.beginPath(); x.moveTo(c, H * 0.78); x.bezierCurveTo(c - W * 0.42, H * 0.5, c - W * 0.28, d - H * 0.18, c, d + H * 0.04); x.bezierCurveTo(c + W * 0.28, d - H * 0.18, c + W * 0.42, H * 0.5, c, H * 0.78); x.closePath(); x.stroke();
+  },
+  balloon: function (x, W, H) {
+    PAell(x, W * 0.5, H * 0.38, W * 0.2, H * 0.26);
+    x.beginPath(); x.moveTo(W * 0.5, H * 0.64); x.lineTo(W * 0.46, H * 0.7); x.lineTo(W * 0.54, H * 0.7); x.closePath(); x.stroke();
+    x.beginPath(); x.moveTo(W * 0.5, H * 0.7); x.quadraticCurveTo(W * 0.4, H * 0.82, W * 0.52, H * 0.9); x.stroke();
+  },
+  star: function (x, W, H) {
+    var c = W * 0.5, d = H * 0.5, R = Math.min(W, H) * 0.34, r = R * 0.4;
+    x.beginPath();
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? r : R; var fn = i ? "lineTo" : "moveTo"; x[fn](c + Math.cos(a) * rad, d + Math.sin(a) * rad); }
+    x.closePath(); x.stroke();
+  },
+  flower: function (x, W, H) {
+    var c = W * 0.5, d = H * 0.42;
+    for (var i = 0; i < 6; i++) { var a = i * Math.PI / 3; PAell(x, c + Math.cos(a) * W * 0.16, d + Math.sin(a) * H * 0.14, W * 0.09, H * 0.08); }
+    PAell(x, c, d, W * 0.08, H * 0.07);
+    x.beginPath(); x.moveTo(c, d + H * 0.1); x.lineTo(c, H * 0.88); x.stroke();
+    x.beginPath(); x.moveTo(c, H * 0.7); x.quadraticCurveTo(c + W * 0.18, H * 0.6, c + W * 0.16, H * 0.74); x.stroke();
+  },
+  house: function (x, W, H) {
+    x.beginPath(); x.moveTo(W * 0.18, H * 0.5); x.lineTo(W * 0.5, H * 0.18); x.lineTo(W * 0.82, H * 0.5); x.closePath(); x.stroke();
+    x.strokeRect(W * 0.22, H * 0.5, W * 0.56, H * 0.34);
+    x.strokeRect(W * 0.42, H * 0.62, W * 0.16, H * 0.22);
+    x.strokeRect(W * 0.28, H * 0.58, W * 0.12, H * 0.1);
+    x.strokeRect(W * 0.6, H * 0.58, W * 0.12, H * 0.1);
+  },
+  car: function (x, W, H) {
+    x.beginPath(); x.moveTo(W * 0.12, H * 0.58); x.lineTo(W * 0.22, H * 0.58); x.lineTo(W * 0.32, H * 0.4); x.lineTo(W * 0.66, H * 0.4); x.lineTo(W * 0.78, H * 0.58); x.lineTo(W * 0.9, H * 0.58); x.lineTo(W * 0.9, H * 0.7); x.lineTo(W * 0.12, H * 0.7); x.closePath(); x.stroke();
+    PAell(x, W * 0.3, H * 0.7, W * 0.08, W * 0.08); PAell(x, W * 0.7, H * 0.7, W * 0.08, W * 0.08);
+    x.strokeRect(W * 0.36, H * 0.44, W * 0.14, H * 0.12); x.strokeRect(W * 0.52, H * 0.44, W * 0.12, H * 0.12);
+  },
+  cat: function (x, W, H) {
+    PAell(x, W * 0.5, H * 0.52, W * 0.28, H * 0.26);
+    x.beginPath(); x.moveTo(W * 0.28, H * 0.4); x.lineTo(W * 0.22, H * 0.16); x.lineTo(W * 0.42, H * 0.32); x.closePath(); x.stroke();
+    x.beginPath(); x.moveTo(W * 0.72, H * 0.4); x.lineTo(W * 0.78, H * 0.16); x.lineTo(W * 0.58, H * 0.32); x.closePath(); x.stroke();
+    PAell(x, W * 0.4, H * 0.5, W * 0.035, H * 0.04); PAell(x, W * 0.6, H * 0.5, W * 0.035, H * 0.04);
+    x.beginPath(); x.moveTo(W * 0.5, H * 0.55); x.lineTo(W * 0.5, H * 0.62); x.stroke();
+    x.beginPath(); x.moveTo(W * 0.5, H * 0.62); x.quadraticCurveTo(W * 0.42, H * 0.68, W * 0.36, H * 0.62); x.moveTo(W * 0.5, H * 0.62); x.quadraticCurveTo(W * 0.58, H * 0.68, W * 0.64, H * 0.62); x.stroke();
+  },
+  fish: function (x, W, H) {
+    PAell(x, W * 0.48, H * 0.5, W * 0.28, H * 0.2);
+    x.beginPath(); x.moveTo(W * 0.22, H * 0.5); x.lineTo(W * 0.08, H * 0.32); x.lineTo(W * 0.08, H * 0.68); x.closePath(); x.stroke();
+    PAell(x, W * 0.62, H * 0.46, W * 0.03, H * 0.035);
+    x.beginPath(); x.moveTo(W * 0.48, H * 0.32); x.quadraticCurveTo(W * 0.52, H * 0.22, W * 0.58, H * 0.3); x.stroke();
+  },
+  tree: function (x, W, H) {
+    PAell(x, W * 0.5, H * 0.38, W * 0.26, H * 0.24);
+    x.strokeRect(W * 0.44, H * 0.58, W * 0.12, H * 0.26);
+    x.beginPath(); x.moveTo(W * 0.18, H * 0.86); x.lineTo(W * 0.82, H * 0.86); x.stroke();
+  },
+  rainbow: function (x, W, H) {
+    var cx = W * 0.5, cy = H * 0.78;
+    for (var i = 0; i < 5; i++) {
+      var ro = H * (0.64 - i * 0.09), ri = ro - H * 0.08;
+      x.beginPath(); x.arc(cx, cy, ro, Math.PI, 0, false); x.lineTo(cx + ri, cy); x.arc(cx, cy, ri, 0, Math.PI, true); x.closePath(); x.stroke();
+      var lw=x.lineWidth; x.lineWidth=lw+2; x.beginPath(); x.moveTo(cx-ro,cy); x.lineTo(cx-ri,cy); x.moveTo(cx+ro,cy); x.lineTo(cx+ri,cy); x.stroke(); x.lineWidth=lw;
+    }
+    PAell(x, W * 0.2, H * 0.78, W * 0.1, H * 0.07); PAell(x, W * 0.8, H * 0.78, W * 0.1, H * 0.07);
+  },
+  boat: function (x, W, H) {
+    x.beginPath(); x.moveTo(W * 0.16, H * 0.58); x.lineTo(W * 0.84, H * 0.58); x.lineTo(W * 0.72, H * 0.76); x.lineTo(W * 0.28, H * 0.76); x.closePath(); x.stroke();
+    x.beginPath(); x.moveTo(W * 0.5, H * 0.58); x.lineTo(W * 0.5, H * 0.18); x.lineTo(W * 0.72, H * 0.48); x.lineTo(W * 0.5, H * 0.48); x.closePath(); x.stroke();
+  },
+  bird: function (x, W, H) {
+    PAell(x, W * 0.5, H * 0.5, W * 0.22, H * 0.16);
+    PAell(x, W * 0.7, H * 0.42, W * 0.1, H * 0.1);
+    x.beginPath(); x.moveTo(W * 0.8, H * 0.42); x.lineTo(W * 0.92, H * 0.4); x.lineTo(W * 0.8, H * 0.48); x.closePath(); x.stroke();
+    x.beginPath(); x.moveTo(W * 0.42, H * 0.5); x.quadraticCurveTo(W * 0.5, H * 0.28, W * 0.64, H * 0.48); x.stroke();
+    PAell(x, W * 0.74, H * 0.4, W * 0.02, H * 0.02);
+  },
+  butterfly: function (x, W, H) {
+    PAell(x, W * 0.32, H * 0.38, W * 0.16, H * 0.16); PAell(x, W * 0.68, H * 0.38, W * 0.16, H * 0.16);
+    PAell(x, W * 0.34, H * 0.62, W * 0.13, H * 0.14); PAell(x, W * 0.66, H * 0.62, W * 0.13, H * 0.14);
+    x.beginPath(); x.moveTo(W * 0.5, H * 0.22); x.lineTo(W * 0.5, H * 0.78); x.stroke();
+    PAell(x, W * 0.5, H * 0.5, W * 0.04, H * 0.2);
+  },
+  icecream: function (x, W, H) {
+    PAell(x, W * 0.5, H * 0.36, W * 0.18, H * 0.16);
+    PAell(x, W * 0.38, H * 0.3, W * 0.1, H * 0.1); PAell(x, W * 0.62, H * 0.3, W * 0.1, H * 0.1);
+    x.beginPath(); x.moveTo(W * 0.34, H * 0.44); x.lineTo(W * 0.5, H * 0.88); x.lineTo(W * 0.66, H * 0.44); x.closePath(); x.stroke();
+  },
+  dog: function (x, W, H) {
+    PAell(x, W * 0.5, H * 0.52, W * 0.28, H * 0.24);
+    PAell(x, W * 0.26, H * 0.36, W * 0.08, H * 0.14); PAell(x, W * 0.74, H * 0.36, W * 0.08, H * 0.14);
+    PAell(x, W * 0.4, H * 0.5, W * 0.035, H * 0.04); PAell(x, W * 0.6, H * 0.5, W * 0.035, H * 0.04);
+    PAell(x, W * 0.5, H * 0.62, W * 0.07, H * 0.05);
+  },
+  bus: function (x, W, H) {
+    x.strokeRect(W * 0.12, H * 0.32, W * 0.76, H * 0.36);
+    x.strokeRect(W * 0.18, H * 0.38, W * 0.16, H * 0.14); x.strokeRect(W * 0.38, H * 0.38, W * 0.16, H * 0.14); x.strokeRect(W * 0.58, H * 0.38, W * 0.16, H * 0.14);
+    PAell(x, W * 0.28, H * 0.7, W * 0.08, W * 0.08); PAell(x, W * 0.7, H * 0.7, W * 0.08, W * 0.08);
+  },
+  starry: function (x, W, H) {
+    PAell(x, W * 0.34, H * 0.42, W * 0.16, H * 0.16);
+    x.beginPath(); x.arc(W * 0.42, H * 0.4, W * 0.12, -0.6, 2.2); x.stroke();
+    function tiny(cx, cy, r) { x.beginPath(); for (var i = 0; i < 8; i++) { var a = -Math.PI / 2 + i * Math.PI / 4, rad = i % 2 ? r * 0.4 : r; x[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); } x.closePath(); x.stroke(); }
+    tiny(W * 0.7, H * 0.28, W * 0.07); tiny(W * 0.78, H * 0.5, W * 0.05); tiny(W * 0.62, H * 0.62, W * 0.06);
+  },
+  castle: function (x, W, H) {
+    x.strokeRect(W * 0.22, H * 0.42, W * 0.56, H * 0.4);
+    x.strokeRect(W * 0.14, H * 0.28, W * 0.16, H * 0.54); x.strokeRect(W * 0.7, H * 0.28, W * 0.16, H * 0.54);
+    x.beginPath(); x.moveTo(W * 0.14, H * 0.28); x.lineTo(W * 0.22, H * 0.14); x.lineTo(W * 0.3, H * 0.28); x.moveTo(W * 0.7, H * 0.28); x.lineTo(W * 0.78, H * 0.14); x.lineTo(W * 0.86, H * 0.28); x.stroke();
+    x.strokeRect(W * 0.44, H * 0.58, W * 0.12, H * 0.24);
+    PAell(x, W * 0.5, H * 0.36, W * 0.05, H * 0.05);
+  }
+};
+
+function s7Texts() {
+  var o = [], P = function (x) { if (x) o.push(String(x)); };
+  ["pickLv", "paintIntro", "paintRain", "g_paint", "qLetLower", "qLetUpper"].forEach(function (k) { P(t(k, { x: "A" })); });
+  PAINT_ORDER.forEach(function (id) { P(cap(paintName(id))); });
+  for (var n = 1; n <= 10; n++) { P(t("level", { n: n })); P(t("levelUp", { n: n })); }
+  return o;
+}
 window.AJ = { S: S, V: V, clipPlan: function (x) { return CLIPCORE.plan(x, clipHas, S.name || ""); }, clipsReady: function (l) { return !!CLIPS[l || S.lang]; }, pack: function (l) { var P = PACK[l || S.lang]; return P ? { parts: P.parts.length, loaded: P.buf.filter(Boolean).length, bad: P.bad, clips: Object.keys(CLIPS[l || S.lang]).length } : null; }, useClips: function () { return useClips(); }, voiceFor: findVoice, setLang: function (c) { if (TR[c]) { S.lang = c; save(); applyLang(); route(); } }, save: save, home: renderHome, openGame: openGame, stickers: renderStickers, settings: renderSettings, report: renderReport, LOG: function () { return LOG; },
   /* hooks for future games (Frases, Rutinas): data stays in localStorage only */
-  logWord: function (w) { logCount("w", w); }, logSentence: function (s) { logCount("s", s); }, logRoutine: function (i) { logCount("r", i); }, s5Texts: s5Texts, s6Texts: s6Texts, famEdit: function () { renderFamEdit(); } };
+  logWord: function (w) { logCount("w", w); }, logSentence: function (s) { logCount("s", s); }, logRoutine: function (i) { logCount("r", i); }, s5Texts: s5Texts, s6Texts: s6Texts, s7Texts: s7Texts, bagTake: bagTake, MAX_LV: MAX_LV, famEdit: function () { renderFamEdit(); } };
 boot();
 })();
 
