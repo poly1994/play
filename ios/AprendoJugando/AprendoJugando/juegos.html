@@ -410,6 +410,29 @@ body.calm .reqb.on{transform:none}
 .repbtns .said:last-child:nth-child(odd){grid-column:1 / -1}
 .fbslot .ck{top:auto;bottom:8px}
 [dir="rtl"] .fbarr{transform:scaleX(-1)}
+/* v1.2 stage 6 */
+.abcbox{gap:6px}
+.abcbox .abcl{font-size:6.2rem;font-weight:800;line-height:1;color:#4F6F8F;letter-spacing:.04em}
+.abcbox .abcw{display:flex;align-items:center;gap:12px}
+.abcbox .abcw .bigi{font-size:4.6rem}
+.abcbox .lname{font-size:2.1rem}
+.abcbox .lname b{color:#C4683C}
+.abcstrip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.abcstrip button{flex:0 0 auto;min-width:46px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:1.25rem;font-weight:700;color:inherit}
+.abcstrip button[aria-pressed="true"]{background:#DCEAF5;border-color:#8FB3D3}
+.divv .kids{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.divv .kid{display:flex;flex-direction:column;align-items:center;gap:4px}
+.divv .kf{font-size:34px;line-height:1}
+.divv .plate{min-width:64px;min-height:44px;padding:4px 8px;border-radius:999px;background:#F8F4EE;border:2px dashed #D9CBB5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;max-width:120px;line-height:1.1}
+.divv .plate.full{border-style:solid;border-color:#A9CFA9;background:#EEF7EE}
+.divv .plate b{font-size:22px;color:#9A8B76}
+.trbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);display:flex;justify-content:center;padding:8px;touch-action:none}
+.trbox canvas{touch-action:none;display:block;border-radius:14px;background:#FFFDF9}
+.trbtns{grid-template-columns:1fr 1fr}
+.trbtns .big{font-size:1rem}
+.frbtns{margin-top:10px}
+.big.pulse{box-shadow:0 0 0 4px #CFE6CF}
+.divv.done .mpics{opacity:.35}
 </style>
 </head>
 <body>
@@ -1953,6 +1976,108 @@ var STORIES = [
   { v: "🧻 🚽", s: ["Hago pipí o popó. Me limpio con papel y jalo la cadena.", "I go pee or poop. I wipe with paper and flush.", "Faço xixi ou cocô. Limpo com papel e dou descarga.", "Je fais pipi ou caca. Je m'essuie avec du papier et je tire la chasse.", "Ich mache Pipi oder Kacka. Ich wische mich ab und spüle.", "Faccio la pipì o la cacca. Mi pulisco con la carta e tiro lo sciacquone.", "我尿尿或拉便便。用纸擦干净，再冲水。", "おしっこか うんちを します。かみで ふいて、みずを ながします。", "쉬나 응가를 해요. 휴지로 닦고 물을 내려요.", "أتبول أو أتبرز. أمسح بالمناديل وأشد السيفون.", "मैं सू-सू या पॉटी करता हूँ। काग़ज़ से साफ़ करता हूँ और फ़्लश करता हूँ।", "Iihi o dudumi ako. Magpupunas ako ng tisyu at magfa-flush."] },
   { v: "🧼 🌟", s: ["Me lavo las manos con jabón. ¡Lo hice yo solo!", "I wash my hands with soap. I did it myself!", "Lavo as mãos com sabonete. Eu consegui sozinho!", "Je me lave les mains avec du savon. J'ai réussi tout seul !", "Ich wasche meine Hände mit Seife. Ich habe es allein geschafft!", "Mi lavo le mani con il sapone. Ce l'ho fatta da solo!", "我用肥皂洗手。我自己做到了！", "せっけんで てを あらいます。ひとりで できたよ！", "비누로 손을 씻어요. 혼자서 해냈어요!", "أغسل يديّ بالصابون. فعلتها وحدي!", "मैं साबुन से हाथ धोता हूँ। मैंने ख़ुद किया!", "Naghuhugas ako ng kamay gamit ang sabon. Kaya ko na mag-isa!"] } ] }
 ];
+/* v1.2 stage 6: Dividir, ABC con dibujos, frases para comunicar, Trazar, rutinas bañarse/vestirse. Order: es en pt fr de it zh ja ko ar hi tl */
+var TR9_ROWS = {
+g_div: ["Dividir", "Divide", "Dividir", "Partager", "Teilen", "Dividere", "除法", "わりざん", "나눗셈", "القسمة", "भाग", "Paghahati"],
+qDiv: ["Reparte {a} entre {b} amigos. ¿Cuántos le tocan a cada uno?", "Share {a} with {b} friends. How many does each one get?", "Divida {a} entre {b} amigos. Quantos cada um ganha?", "Partage {a} entre {b} amis. Combien chacun en a ?", "Teile {a} auf {b} Freunde auf. Wie viele bekommt jeder?", "Dividi {a} tra {b} amici. Quanti ne ha ciascuno?", "把{a}个分给{b}个朋友。每人几个？", "{a}こを {b}にんで わけると、ひとり いくつ？", "{a}개를 친구 {b}명이 나눠요. 한 명에 몇 개예요?", "وزّع {a} على {b} أصدقاء. كم يأخذ كل واحد؟", "{a} चीज़ें {b} दोस्तों में बाँटो। हर एक को कितनी मिलेंगी?", "Hatiin ang {a} sa {b} kaibigan. Ilan ang makukuha ng bawat isa?"],
+eqDiv: ["{a} entre {b} es {c}", "{a} divided by {b} is {c}", "{a} dividido por {b} é {c}", "{a} divisé par {b} égale {c}", "{a} geteilt durch {b} ist {c}", "{a} diviso {b} fa {c}", "{a}除以{b}等于{c}", "{a} わる {b} は {c}", "{a} 나누기 {b} 하면 {c}", "{a} قسمة {b} يساوي {c}", "{a} भाग {b} बराबर {c}", "{a} hinati sa {b} ay {c}"],
+letFor: ["{l} de {w}", "{l} is for {w}", "{l} de {w}", "{l} comme {w}", "{l} wie {w}", "{l} come {w}", "{l}，{w}", "{l}、{w}の {l}", "{l}, {w}", "{l}، {w}", "{l} से {w}", "{l}, {w}"],
+qLetStart: ["¿Con qué letra empieza {w}?", "What letter does {w} start with?", "Com que letra começa {w}?", "Par quelle lettre commence {w} ?", "Mit welchem Buchstaben beginnt {w}?", "Con quale lettera inizia {w}?", "{w}，是哪个字？", "{w}は どの もじから はじまる？", "{w}, 어떤 글자로 시작해요?", "بأي حرف تبدأ كلمة {w}؟", "{w} किस अक्षर से शुरू होता है?", "Anong letra nagsisimula ang {w}?"],
+abcIntro: ["Mira la letra y repite conmigo.", "Look at the letter and say it with me.", "Olhe a letra e repita comigo.", "Regarde la lettre et répète avec moi.", "Schau den Buchstaben an und sprich mit mir.", "Guarda la lettera e ripeti con me.", "看看这个字，跟我说。", "もじを みて、いっしょに いおう。", "글자를 보고 따라 말해요.", "انظر إلى الحرف وردّد معي.", "अक्षर देखो और मेरे साथ बोलो।", "Tingnan ang letra at ulitin mo."],
+g_trace: ["Trazar", "Trace", "Traçar", "Tracer", "Nachspuren", "Ricalca", "描一描", "なぞりがき", "따라 쓰기", "تتبّع", "लिखना सीखो", "Bakasin"],
+trLet: ["Traza la letra {x} con tu dedo", "Trace the letter {x} with your finger", "Trace a letra {x} com o dedo", "Trace la lettre {x} avec ton doigt", "Spur den Buchstaben {x} mit dem Finger nach", "Ricalca la lettera {x} con il dito", "用手指描一描{x}", "ゆびで {x} を なぞろう", "손가락으로 {x} 따라 써요", "تتبّع الحرف {x} بإصبعك", "उंगली से {x} बनाओ", "Bakasin ang letrang {x} gamit ang daliri"],
+trNum: ["Traza el número {x} con tu dedo", "Trace the number {x} with your finger", "Trace o número {x} com o dedo", "Trace le chiffre {x} avec ton doigt", "Spur die Zahl {x} mit dem Finger nach", "Ricalca il numero {x} con il dito", "用手指描一描数字{x}", "ゆびで すうじの {x} を なぞろう", "손가락으로 숫자 {x} 따라 써요", "تتبّع الرقم {x} بإصبعك", "उंगली से अंक {x} बनाओ", "Bakasin ang numerong {x} gamit ang daliri"],
+trClear: ["Borrar", "Erase", "Apagar", "Effacer", "Löschen", "Cancella", "擦掉", "けす", "지우기", "امسح", "मिटाओ", "Burahin"],
+trGood: ["¡Muy bien! Lo trazaste.", "Great job! You traced it.", "Muito bem! Você traçou.", "Bravo ! Tu l'as tracé.", "Super! Du hast es nachgespurt.", "Bravo! L'hai ricalcato.", "真棒！你描好了。", "じょうず！ なぞれたね。", "잘했어요! 따라 썼어요.", "أحسنت! لقد تتبّعته.", "बहुत बढ़िया! तुमने बना दिया।", "Magaling! Nabakas mo."],
+trKeep: ["Sigue un poquito más.", "Keep going a little more.", "Continue mais um pouquinho.", "Continue encore un peu.", "Mach noch ein bisschen weiter.", "Continua ancora un po'.", "再描一点点。", "もう すこし なぞろう。", "조금만 더 해요.", "استمر قليلًا بعد.", "थोड़ा और बनाओ।", "Kaunti pa."],
+trDoneBtn: ["¡Listo!", "Done!", "Pronto!", "Fini !", "Fertig!", "Fatto!", "好了！", "できた！", "다 했어요!", "انتهيت!", "हो गया!", "Tapos na!"],
+frSay: ["Ahora dilo tú.", "Now you say it.", "Agora fale você.", "À toi de le dire.", "Jetzt sagst du es.", "Ora dillo tu.", "现在你来说。", "こんどは きみが いってね。", "이제 네가 말해 봐.", "قلها أنت الآن.", "अब तुम बोलो।", "Ikaw naman ang magsabi."]
+};
+LO.forEach(function (l, li) { Object.keys(TR9_ROWS).forEach(function (k) { TR[l][k] = TR9_ROWS[k][li]; }); });
+
+/* ABC: one picture word per letter, same order as LETTERS[...] ("emoji word" separated by |) */
+var LETW = {
+es: "🐝 abeja|🚢 barco|🏠 casa|🎲 dado|🐘 elefante|🦭 foca|🐱 gato|🍦 helado|🏝️ isla|🦒 jirafa|🐨 koala|🌙 luna|🍎 manzana|☁️ nube|🐃 ñu|🐻 oso|🐶 perro|🧀 queso|🐭 ratón|☀️ sol|🐢 tortuga|🍇 uvas|🐮 vaca|🧇 wafle|🎶 xilófono|🪀 yoyo|👟 zapato",
+en: "🍎 apple|⚽ ball|🐱 cat|🐶 dog|🥚 egg|🐟 fish|🍇 grapes|🎩 hat|🍦 ice cream|🧃 juice|🪁 kite|🦁 lion|🌙 moon|👃 nose|🐙 octopus|🐷 pig|👸 queen|🐰 rabbit|☀️ sun|🌳 tree|☂️ umbrella|🚐 van|🐳 whale|🎶 xylophone|🪀 yo-yo|🦓 zebra",
+pt: "🐝 abelha|⚽ bola|🏠 casa|🎲 dado|🐘 elefante|🦭 foca|🐱 gato|🦛 hipopótamo|🏝️ ilha|🐊 jacaré|🥝 kiwi|🦁 leão|🍎 maçã|☁️ nuvem|🥚 ovo|🦆 pato|🧀 queijo|🐭 rato|☀️ sol|🐢 tartaruga|🍇 uva|🐮 vaca|🧇 waffle|☕ xícara|🧘 yoga|🦓 zebra",
+fr: "✈️ avion|🎈 ballon|🐱 chat|🐬 dauphin|🐘 éléphant|🍓 fraise|🦒 girafe|🦉 hibou|🏝️ île|🧃 jus|🐨 koala|🦁 lion|🏠 maison|☁️ nuage|🍊 orange|🍎 pomme|🎳 quille|🦊 renard|☀️ soleil|🐢 tortue|🏭 usine|🐮 vache|🚃 wagon|🎶 xylophone|🥣 yaourt|🦓 zèbre",
+de: "🍎 Apfel|⚽ Ball|🤡 Clown|🐬 Delfin|🐘 Elefant|🐟 Fisch|🦒 Giraffe|🐶 Hund|🦔 Igel|🧥 Jacke|🐱 Katze|🦁 Löwe|🐭 Maus|👃 Nase|🍊 Orange|🐧 Pinguin|🪼 Qualle|🚀 Rakete|☀️ Sonne|🍅 Tomate|⌚ Uhr|🐦 Vogel|🐳 Wal|🎶 Xylofon|🧘 Yoga|🦓 Zebra",
+it: "🐝 ape|🍌 banana|🐶 cane|🎲 dado|🐘 elefante|🍓 fragola|🐱 gatto|🏨 hotel|🏝️ isola|👖 jeans|🐨 koala|🌙 luna|🍎 mela|🚢 nave|🐻 orso|🐟 pesce|🖼️ quadro|🐸 rana|☀️ sole|🐢 tartaruga|🍇 uva|🦊 volpe|🌭 würstel|🎶 xilofono|🥣 yogurt|🦓 zebra",
+tl: "🐶 aso|⚽ bola|🎂 cake|🐭 daga|✈️ eroplano|🇵🇭 Filipinas|🥛 gatas|🪴 halaman|🐦 ibon|🚙 jeep|🐴 kabayo|🐜 langgam|🥭 mangga|🥥 niyog|🐻 oso|🐱 pusa|👸 queen|⌚ relo|🍌 saging|💧 tubig|🌧️ ulan|🎻 violin|🧹 walis|🎶 xylophone|🧊 yelo|🦓 zebra",
+ja: "🐜 あり|🐶 いぬ|🐰 うさぎ|✏️ えんぴつ|🍙 おにぎり|🐢 かめ|🦒 きりん|🐻 くま|🎂 けーき|🧒 こども|🐟 さかな|🦌 しか|🍉 すいか|🧼 せっけん|🛷 そり|🥚 たまご|🦋 ちょうちょ|🌙 つき|✋ て|🐦 とり",
+ko: "🎒 가방|🦋 나비|🐿️ 다람쥐|🍜 라면|🧄 마늘|🍌 바나나|🍎 사과|👶 아기|🚗 자동차|🍵 차|📷 카메라|🌮 타코|🌊 파도|🦛 하마",
+ar: "🦁 أسد|🦆 بطة|🍎 تفاحة|🦊 ثعلب|🐪 جمل|🐴 حصان|🐑 خروف|🐻 دب|🌽 ذرة|🪶 ريشة|🦒 زرافة|🐟 سمكة|☀️ شمس|🚀 صاروخ|🐸 ضفدع|✈️ طائرة|✉️ ظرف|👁️ عين|☁️ غيمة|🐘 فيل|🐱 قطة|🐶 كلب|🍋 ليمون|🍌 موز|🐝 نحلة|🎁 هدية|🌹 وردة|✋ يد",
+hi: "🍇 अंगूर|🥭 आम|🏢 इमारत|🧱 ईंट|🦉 उल्लू|🧶 ऊन|1️⃣ एक|👓 ऐनक|👄 ओठ|👩 औरत|🕊️ कबूतर|🐰 खरगोश|🐄 गाय|🏠 घर|🥄 चम्मच|🚢 जहाज़|🍅 टमाटर|🦜 तोता|🚪 दरवाज़ा|🚰 नल|🪁 पतंग|🦆 बतख|🐟 मछली|🪀 यो-यो|🚆 रेल|👦 लड़का|🌧️ वर्षा|🍎 सेब|🐘 हाथी",
+zh: "☝️ 一|✌️ 二|🤟 三|🧍 人|🐘 大象|🐭 小老鼠|👄 口|⛰️ 山|☀️ 日|🌙 月亮|💧 水|🔥 火|🌳 木头|🟫 土|🌤️ 天空|🎯 中间|⬆️ 上|⬇️ 下"
+};
+/* Hacer frases: communication sentences built from picture cards. c = cards [icon, 12 labels]; o = card order per language (default 0,1,2..) */
+var ME = "🧒", WANT = "🙋", PLS = "🙏";
+var FR6 = [[
+  { c: [[WANT, ["Quiero", "I want", "Quero", "Je veux", "Ich möchte", "Voglio", "我要", "ほしい", "주세요", "أريد", "चाहिए", "Gusto ko"]],
+        ["💧", ["agua", "water", "água", "de l'eau", "Wasser", "acqua", "水", "みずが", "물", "ماء", "पानी", "ng tubig"]]], o: { ja: [1, 0], ko: [1, 0], hi: [1, 0] } },
+  { c: [[WANT, ["Quiero", "I want", "Quero", "Je veux", "Ich möchte", "Voglio", "我要", "たべたい", "먹고 싶어요", "أريد", "चाहिए", "Gusto ko"]],
+        ["🍽️", ["comer", "to eat", "comer", "manger", "essen", "mangiare", "吃饭", "ごはんを", "밥", "أن آكل", "खाना", "ng pagkain"]]], o: { ja: [1, 0], ko: [1, 0], hi: [1, 0] } },
+  { c: [[WANT, ["Quiero", "I want", "Quero", "Je veux", "Ich will", "Voglio", "我想", "あそびたい", "싶어요", "أريد", "मुझे", "Gusto kong"]],
+        ["🧩", ["jugar", "to play", "brincar", "jouer", "spielen", "giocare", "玩", "いっしょに", "놀고", "أن ألعب", "खेलना है", "maglaro"]]], o: { ja: [1, 0], ko: [1, 0] } },
+  { c: [[WANT, ["Quiero", "I want", "Quero", "Je veux", "Ich muss", "Devo", "我要", "いきたい", "가고 싶어요", "أريد", "मुझे", "Kailangan kong"]],
+        ["🚽", ["ir al baño", "to go potty", "ir ao banheiro", "aller aux toilettes", "aufs Klo", "andare in bagno", "上厕所", "トイレに", "화장실", "الذهاب إلى الحمام", "बाथरूम जाना है", "mag-banyo"]]], o: { ja: [1, 0], ko: [1, 0] } },
+  { c: [["svg:kid_hurt", ["Me duele", "hurts", "dói", "J'ai mal", "tut weh", "Mi fa male", "疼", "いたい", "아파요", "تؤلمني", "दर्द है", "Masakit"]],
+        ["svg:belly", ["la panza", "My tummy", "Minha barriga", "au ventre", "Mein Bauch", "la pancia", "肚子", "おなかが", "배가", "بطني", "पेट में", "ang tiyan ko"]]], o: { en: [1, 0], pt: [1, 0], de: [1, 0], zh: [1, 0], ja: [1, 0], ko: [1, 0], hi: [1, 0] } },
+  { c: [["🤝", ["Ayúdame", "Help me", "Me ajuda", "Aide-moi", "Hilf mir", "Aiutami", "帮帮我", "てつだって", "도와", "ساعدني", "मेरी मदद करो", "Tulungan mo ako"]],
+        [PLS, ["por favor", "please", "por favor", "s'il te plaît", "bitte", "per favore", "请", "ください", "주세요", "من فضلك", "कृपया", "pakiusap"]]], o: { zh: [1, 0], hi: [1, 0] } }
+], [
+  { c: [[ME, ["Yo", "I", "Eu", "Je", "Ich", "Io", "我", "わたしは", "나는", "أنا", "मुझे", "ko"]],
+        [WANT, ["quiero", "want", "quero", "veux", "möchte", "voglio", "要", "ほしい", "원해요", "أريد", "चाहिए", "Gusto"]],
+        ["💧", ["agua", "water", "água", "de l'eau", "Wasser", "l'acqua", "水", "みずが", "물을", "ماءً", "पानी", "ng tubig"]]], o: { ja: [0, 2, 1], ko: [0, 2, 1], hi: [0, 2, 1], tl: [1, 0, 2] } },
+  { c: [[ME, ["Yo", "I", "Eu", "Je", "Ich", "Io", "我", "わたしは", "나는", "أنا", "मुझे", "ko"]],
+        [WANT, ["quiero", "want", "quero", "veux", "möchte", "voglio", "要", "たべたい", "먹고 싶어요", "أريد", "चाहिए", "Gusto"]],
+        ["🍽️", ["comer", "to eat", "comer", "manger", "essen", "mangiare", "吃饭", "ごはんを", "밥", "أن آكل", "खाना", "ng pagkain"]]], o: { ja: [0, 2, 1], ko: [0, 2, 1], hi: [0, 2, 1], tl: [1, 0, 2] } },
+  { c: [[ME, ["Yo", "I", "Eu", "Je", "Ich", "Io", "我", "わたしは", "나는", "أنا", "मुझे", "kong"]],
+        [WANT, ["quiero", "need", "quero", "veux", "muss", "devo", "要", "いきたい", "가고 싶어요", "أريد", "जाना है", "Kailangan"]],
+        ["🚽", ["ir al baño", "to go potty", "ir ao banheiro", "aller aux toilettes", "aufs Klo", "andare in bagno", "上厕所", "トイレに", "화장실", "الذهاب إلى الحمام", "बाथरूम", "mag-banyo"]]], o: { ja: [0, 2, 1], ko: [0, 2, 1], hi: [0, 2, 1], tl: [1, 0, 2] } },
+  { c: [["👩", ["Mamá", "Mom", "Mamãe", "Maman", "Mama", "Mamma", "妈妈", "ママ", "엄마", "ماما", "मम्मी", "Nanay"]],
+        ["🤝", ["ayúdame", "help me", "me ajuda", "aide-moi", "hilf mir", "aiutami", "帮帮我", "てつだって", "도와", "ساعديني", "मेरी मदद करो", "tulungan mo ako"]],
+        [PLS, ["por favor", "please", "por favor", "s'il te plaît", "bitte", "per favore", "请", "ください", "주세요", "من فضلك", "कृपया", "pakiusap"]]], o: { zh: [0, 2, 1], hi: [0, 2, 1] } },
+  { c: [["👩", ["Mamá", "Mom", "Mamãe", "Maman", "Mama", "Mamma", "妈妈", "ママ", "엄마", "ماما", "मम्मी", "Nanay"]],
+        ["svg:kid_hurt", ["me duele", "hurts", "dói", "j'ai mal", "tut weh", "mi fa male", "疼", "いたい", "아파요", "تؤلمني", "दर्द है", "masakit"]],
+        ["svg:belly", ["la panza", "my tummy", "minha barriga", "au ventre", "mein Bauch", "la pancia", "肚子", "おなかが", "배가", "بطني", "पेट में", "ang tiyan ko"]]], o: { en: [0, 2, 1], pt: [0, 2, 1], de: [0, 2, 1], zh: [0, 2, 1], ja: [0, 2, 1], ko: [0, 2, 1], hi: [0, 2, 1] } }
+], [
+  { c: [[ME, ["Yo", "I", "Eu", "Je", "Ich", "Io", "我", "わたしに", "저", "أنا", "मुझे", "ko"]],
+        [WANT, ["quiero", "want", "quero", "veux", "möchte", "voglio", "要", "ください", "주세요", "أريد", "चाहिए", "Gusto"]],
+        ["💧", ["agua", "water", "água", "de l'eau", "Wasser", "l'acqua", "水", "みずを", "물", "ماءً", "पानी", "ng tubig"]],
+        [PLS, ["por favor", "please", "por favor", "s'il te plaît", "bitte", "per favore", "谢谢", "おねがい", "좀", "من فضلك", "कृपया", "pakiusap"]]], o: { ja: [3, 0, 2, 1], ko: [0, 2, 3, 1], hi: [3, 0, 2, 1], tl: [1, 0, 2, 3] } },
+  { c: [[ME, ["Yo", "I", "Eu", "Je", "Ich", "Io", "我", "わたしは", "나는", "أنا", "मैं", "kong"]],
+        [WANT, ["quiero", "want", "quero", "veux", "will", "voglio", "想", "あそびたい", "싶어요", "أريد", "चाहता हूँ", "Gusto"]],
+        ["🧩", ["jugar", "to play", "brincar", "jouer", "spielen", "giocare", "玩", "いっしょに", "놀고", "أن ألعب", "खेलना", "maglaro"]],
+        ["🫶", ["contigo", "with you", "com você", "avec toi", "mit dir", "con te", "和你", "きみと", "너랑", "معك", "तुम्हारे साथ", "kasama ka"]]], o: { de: [0, 1, 3, 2], zh: [0, 1, 3, 2], ja: [0, 3, 2, 1], ko: [0, 3, 2, 1], hi: [0, 3, 2, 1], tl: [1, 0, 2, 3] } },
+  { c: [[ME, ["Yo", "I", "Eu", "Je", "Ich", "Io", "我", "わたしは", "나는", "أنا", "मैं", "kong"]],
+        [WANT, ["quiero", "want", "quero", "veux", "will", "voglio", "想", "かえりたい", "싶어요", "أريد", "चाहता हूँ", "Gusto"]],
+        ["🚶", ["ir", "to go", "ir", "rentrer", "gehen", "andare", "回", "いま", "가고", "الذهاب", "जाना", "umuwi"]],
+        ["🏠", ["a casa", "home", "para casa", "à la maison", "nach Hause", "a casa", "家", "おうちに", "집에", "إلى البيت", "घर", "sa bahay"]]], o: { de: [0, 1, 3, 2], ja: [0, 2, 3, 1], ko: [0, 3, 2, 1], hi: [0, 3, 2, 1], tl: [1, 0, 2, 3] } }
+]];
+
+/* more routines (same row format as RUT): bath, getting dressed */
+RUT_IC.push("🛁", "👕");
+RUT.push([
+  ["👕", "Me quito la ropa", "I take off my clothes", "Tiro a roupa", "J'enlève mes vêtements", "Ich ziehe mich aus", "Mi tolgo i vestiti", "我脱衣服", "ふくを ぬぐ", "옷을 벗어요", "أخلع ملابسي", "मैं कपड़े उतारता हूँ", "Hinuhubad ko ang damit ko"],
+  ["🛁", "Entro a la tina", "I get in the bath", "Entro na banheira", "J'entre dans le bain", "Ich steige in die Wanne", "Entro nella vasca", "我进浴缸", "おふろに はいる", "욕조에 들어가요", "أدخل حوض الاستحمام", "मैं टब में बैठता हूँ", "Pumapasok ako sa banyera"],
+  ["svg:shampoo", "Me lavo el pelo", "I wash my hair", "Lavo o cabelo", "Je lave mes cheveux", "Ich wasche meine Haare", "Mi lavo i capelli", "我洗头发", "かみを あらう", "머리를 감아요", "أغسل شعري", "मैं बाल धोता हूँ", "Hinuhugasan ko ang buhok ko"],
+  ["🧼", "Me lavo el cuerpo", "I wash my body", "Lavo o corpo", "Je lave mon corps", "Ich wasche meinen Körper", "Mi lavo il corpo", "我洗身体", "からだを あらう", "몸을 씻어요", "أغسل جسمي", "मैं शरीर धोता हूँ", "Hinuhugasan ko ang katawan ko"],
+  ["💦", "Me enjuago con agua", "I rinse with water", "Enxáguo com água", "Je me rince à l'eau", "Ich spüle mich mit Wasser ab", "Mi sciacquo con l'acqua", "我用水冲干净", "みずで ながす", "물로 헹궈요", "أشطف جسمي بالماء", "मैं पानी से धोता हूँ", "Nagbabanlaw ako ng tubig"],
+  RUT[2][5],
+  ["✨", "¡Ya estoy limpio!", "I'm all clean!", "Estou limpinho!", "Je suis tout propre !", "Ich bin sauber!", "Sono pulito!", "我洗干净了！", "きれいに なった！", "깨끗해졌어요!", "أصبحت نظيفًا!", "मैं साफ़ हो गया!", "Malinis na ako!"]
+], [
+  ["🩲", "Me pongo los calzones", "I put on my underwear", "Coloco a cueca", "Je mets ma culotte", "Ich ziehe die Unterhose an", "Mi metto le mutande", "我穿内裤", "パンツを はく", "속옷을 입어요", "ألبس ملابسي الداخلية", "मैं चड्डी पहनता हूँ", "Nagsusuot ako ng brief"],
+  ["👕", "Me pongo la camiseta", "I put on my shirt", "Coloco a camiseta", "Je mets mon tee-shirt", "Ich ziehe das T-Shirt an", "Mi metto la maglietta", "我穿上衣", "シャツを きる", "티셔츠를 입어요", "ألبس قميصي", "मैं कमीज़ पहनता हूँ", "Nagsusuot ako ng t-shirt"],
+  ["👖", "Me pongo el pantalón", "I put on my pants", "Coloco a calça", "Je mets mon pantalon", "Ich ziehe die Hose an", "Mi metto i pantaloni", "我穿裤子", "ズボンを はく", "바지를 입어요", "ألبس بنطالي", "मैं पैंट पहनता हूँ", "Nagsusuot ako ng pantalon"],
+  ["🧦", "Me pongo los calcetines", "I put on my socks", "Coloco as meias", "Je mets mes chaussettes", "Ich ziehe die Socken an", "Mi metto i calzini", "我穿袜子", "くつしたを はく", "양말을 신어요", "ألبس جواربي", "मैं मोज़े पहनता हूँ", "Nagsusuot ako ng medyas"],
+  ["👟", "Me pongo los zapatos", "I put on my shoes", "Calço os sapatos", "Je mets mes chaussures", "Ich ziehe die Schuhe an", "Mi metto le scarpe", "我穿鞋", "くつを はく", "신발을 신어요", "ألبس حذائي", "मैं जूते पहनता हूँ", "Nagsusuot ako ng sapatos"],
+  ["✨", "¡Ya estoy listo!", "I'm ready!", "Estou pronto!", "Je suis prêt !", "Ich bin fertig!", "Sono pronto!", "我穿好了！", "できた！", "다 입었어요!", "أنا جاهز!", "मैं तैयार हूँ!", "Handa na ako!"]
+]);
+[["Bañarse", "Vestirse"], ["Bath time", "Getting dressed"], ["Tomar banho", "Se vestir"], ["Prendre le bain", "S'habiller"], ["Baden", "Anziehen"], ["Fare il bagno", "Vestirsi"],
+ ["洗澡", "穿衣服"], ["おふろ", "きがえ"], ["목욕하기", "옷 입기"], ["الاستحمام", "ارتداء الملابس"], ["नहाना", "कपड़े पहनना"], ["Maligo", "Magbihis"]].forEach(function (p, li) {
+  var T0 = TR[LO[li]]; if (T0 && T0.R && T0.R.length === 3) T0.R = T0.R.concat(p);
+});
 (function () {
 "use strict";
 var KEY = "aprendoJugandoV2";
@@ -1974,6 +2099,7 @@ var GAMES = [
   { id: "sumas", k: "g_add", ic: "➕", c: "c-mint", kind: "add", n: 0 },
   { id: "restas", k: "g_sub", ic: "➖", c: "c-peach", kind: "sub", n: 0 },
   { id: "multiplicar", k: "g_mul", ic: "✖️", c: "c-lilac", kind: "mul", n: 0 },
+  { id: "dividir", k: "g_div", ic: "➗", c: "c-rose", kind: "div", n: 0 },
   { id: "grupos", k: "g_grp", ic: "🧺", c: "c-sun", kind: "grp", n: 8 },
   { id: "frases", k: "g_aac", ic: "💬", c: "c-sky", kind: "aac", n: 0, learnKey: "free", learnIc: "🗣️" },
   { id: "rutinas", k: "g_rut", ic: "🪥", c: "c-mint", kind: "rut", n: 0, learnKey: "steps", learnIc: "👣" },
@@ -1991,6 +2117,7 @@ var GAMES = [
   { id: "clima", k: "g_wx", ic: "🌦️", c: "c-sky", kind: "voc", data: V_WX, sim: SIM_WX },
   { id: "donde", k: "g_where", ic: "📦", c: "c-sun", kind: "voc", data: V_POS },
   { id: "letras", k: "g_let", ic: "🔤", c: "c-mint", kind: "let" },
+  { id: "trazar", k: "g_trace", ic: "✍️", c: "c-sky", kind: "trace", nolv: true },
   { id: "opuestos", k: "g_opp", ic: "↔️", c: "c-lilac", kind: "opp", data: V_OPP },
   { id: "sonidos", k: "g_snd", ic: "👂", c: "c-rose", kind: "snd", data: V_SND, snd: true },
   { id: "familia", k: "g_fam", ic: "👨‍👩‍👧", c: "c-peach", kind: "voc", data: V_FAM, sim: SIM_FAM },
@@ -2008,15 +2135,15 @@ GAMES.forEach(function (g) { if (g.data) g.n = g.data.length; });
 var SECTIONS = [
   { k: "sec_talk", ic: "🗣️", g: ["pedir", "repetir", "frases"] },
   { k: "sec_plan", ic: "🗓️", g: ["primero", "reloj", "cuentos"] },
-  { k: "sec_num", ic: "🔢", g: ["numeros", "sumas", "restas", "multiplicar"] },
+  { k: "sec_num", ic: "🔢", g: ["numeros", "sumas", "restas", "multiplicar", "dividir"] },
   { k: "sec_world", ic: "🌍", g: ["casa", "afuera", "inout", "donde", "clima", "animales", "vehiculos", "oficios"] },
   { k: "sec_things", ic: "🍎", g: ["frutas", "comida", "ropa"] },
   { k: "sec_me", ic: "💛", g: ["emociones", "mifamilia", "cuerpo", "acciones", "familia", "midia", "seguridad"] },
-  { k: "sec_think", ic: "🧩", g: ["letras", "opuestos", "sonidos", "colores", "formas", "grupos", "memoria"] },
+  { k: "sec_think", ic: "🧩", g: ["letras", "trazar", "opuestos", "sonidos", "colores", "formas", "grupos", "memoria"] },
   { k: "sec_rout", ic: "🪥", g: ["rutinas"] },
   { k: "sec_calm", ic: "🌿", g: ["calma"] }
 ];
-function isMath(k) { return k === "add" || k === "sub" || k === "mul"; }
+function isMath(k) { return k === "add" || k === "sub" || k === "mul" || k === "div"; }
 function gameById(id) { for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
 
 /* ---------- state ---------- */
@@ -2470,6 +2597,7 @@ function openGame(id, mode) {
   if (g.kind === "calm") return renderCalm();
   if (S5[g.kind]) return S5[g.kind](g);
   if (g.kind === "aac" && V.mode === "learn") return renderAacFree();
+  if (g.kind === "let" && V.mode === "learn") return renderAbc(g);
   if (g.kind === "rut" && V.mode === "learn") return renderRutPick();
   if (V.mode === "learn") return renderLearn();
   newQuestion();
@@ -2509,9 +2637,9 @@ function newQuestion() {
   V.answered = false; V.wrong = 0; V.qn++;
   if (isMath(g.kind)) {
     var f, guard = 0; do { f = genMath(g.kind, lv(g.id).level); } while (f.a + "," + f.b === V.last && guard++ < 20);
-    V.q = { correct: f.c, opts: mathOpts(f), prompt: mathPrompt(f), f: f }; V.last = f.a + "," + f.b; return renderPlay();
+    V.q = { correct: f.c, opts: mathOpts(f), prompt: mathPrompt(f), f: f }; if (f.kind === "div") V.q.after = divFill; V.last = f.a + "," + f.b; return renderPlay();
   }
-  if (g.kind === "aac") { V.q = genAacQ(lv(g.id).level); return renderOrder(); }
+  if (g.kind === "aac") { V.q = (V.qn % 2 === 1) ? genFrQ(lv(g.id).level) : genAacQ(lv(g.id).level); return renderOrder(); }
   if (g.kind === "rut") { V.q = genRutQ(lv(g.id).level); if (V.q.mode === "order") return renderOrder(); V.last = V.q.correct; return renderPlay(); }
   if (isVoc(g.kind)) { V.q = genVocQ(g, lv(g.id).level); if (V.q.mode === "order") return renderOrder(); V.last = V.q.lastKey; return renderPlay(); }
   if (g.kind === "grp") { V.q = genGroup(lv(g.id).level); V.last = V.q.mode === "what" ? V.q.cat : -1; return V.q.mode === "sort" ? renderSort() : renderPlay(); }
@@ -2618,30 +2746,38 @@ function genMath(kind, level) {
     else if (level === 2) { a = rnd(3, 10); b = rnd(1, a); }
     else { a = rnd(8, 20); b = rnd(1, Math.min(10, a)); }
     c = a - b;
+  } else if (kind === "div") {
+    /* sharing: a things among b friends, c each (results up to 5, totals up to 15) */
+    if (level === 1) { b = 2; c = rnd(1, 3); }
+    else if (level === 2) { b = rnd(2, 3); c = rnd(1, 4); }
+    else { do { b = rnd(2, 5); c = rnd(1, 5); } while (b * c > 15); }
+    a = b * c;
   } else {
     if (level === 1) { a = rnd(2, 3); b = rnd(1, 2); }
     else if (level === 2) { a = rnd(2, 5); b = rnd(1, 5); }
     else { a = rnd(2, 10); b = rnd(2, 10); }
     c = a * b;
   }
+  if (kind === "div") return { a: a, b: b, c: c, kind: kind, obj: MOBJ[Math.floor(Math.random() * MOBJ.length)] };
   return { a: a, b: b, c: c, kind: kind, obj: MOBJ[Math.floor(Math.random() * MOBJ.length)] };
 }
 function mathOpts(f) {
   var c = f.c, cand = [c + 1, c - 1, c + 2, c - 2];
   if (f.kind === "mul") cand = cand.concat([c + f.b, c - f.b, c + f.a, c - f.a]); else cand = cand.concat([c + 3, c - 3]);
   var seen = {}, near = [];
-  cand.forEach(function (x) { if (x >= 0 && x !== c && !seen[x]) { seen[x] = 1; near.push(x); } });
+  cand.forEach(function (x) { if (x >= (f.kind === "div" ? 1 : 0) && x !== c && !seen[x]) { seen[x] = 1; near.push(x); } });
   var first = shuffle(near.slice(0, 4)), opts = [c, first[0], first[1]];
   return shuffle(opts);
 }
-function mathPrompt(f) { return t(f.kind === "add" ? "qAdd" : f.kind === "sub" ? "qSub" : "qMul", { a: f.a, b: f.b }); }
-function mathEq(f) { return t(f.kind === "add" ? "eqAdd" : f.kind === "sub" ? "eqSub" : "eqMul", { a: f.a, b: f.b, c: f.c }); }
+function mathPrompt(f) { return t(f.kind === "add" ? "qAdd" : f.kind === "sub" ? "qSub" : f.kind === "div" ? "qDiv" : "qMul", { a: f.a, b: f.b }); }
+function mathEq(f) { return t(f.kind === "add" ? "eqAdd" : f.kind === "sub" ? "eqSub" : f.kind === "div" ? "eqDiv" : "eqMul", { a: f.a, b: f.b, c: f.c }); }
 function pics(n, obj, crossLast, fs) {
   var cols = Math.min(5, Math.max(1, n)), h = '<span class="grp" style="grid-template-columns:repeat(' + cols + ',auto)' + (fs ? ";font-size:" + fs + "px" : "") + '">';
   for (var i = 0; i < n; i++) h += crossLast && i >= n - crossLast ? '<span class="p x"><i>' + obj + "</i></span>" : '<span class="p">' + obj + "</span>";
   return h + "</span>";
 }
 function mathHTML(f, show) {
+  if (f.kind === "div") return divHTML(f, show);
   var sym = f.kind === "add" ? "+" : f.kind === "sub" ? "−" : "×", h = '<div class="mathv" dir="ltr" aria-hidden="true"><div class="mpics">';
   if (f.kind === "add") { var tot = f.a + f.b, fs = tot <= 6 ? 40 : tot <= 10 ? 32 : 24; h += pics(f.a, f.obj, 0, fs) + '<span class="op">+</span>' + pics(f.b, f.obj, 0, fs); }
   else if (f.kind === "sub") { var fs2 = f.a <= 6 ? 40 : f.a <= 10 ? 32 : 24; h += pics(f.a, f.obj, f.b, fs2); }
@@ -2994,6 +3130,7 @@ function onOrderPick(e) {
       V.answered = true; sfx("yes"); dance(); sparkle(document.getElementById("slots"));
       say(praiseText() + " " + q.final); logAnswer(g, true); reward(g, 1, 1);
       document.getElementById("nx").hidden = false;
+      if (g.kind === "aac") frAfter(q);
     } else { sfx("tap"); speak(c.say); }
   } else {
     V.wrong++; sfx("soft"); logAnswer(g, false);
@@ -3050,7 +3187,7 @@ function genRutQ(level) {
     var html = {}, names = {}; opts.forEach(function (v) { html[v] = icon(HYG[v][0], "chi"); names[v] = rowText(HYG[v]); });
     return { correct: c, opts: opts, html: html, names: names, prompt: t("qFind", { x: rowText(HYG[c]) }), extra: cap(rowText(HYG[c])) };
   }
-  var r = rnd(0, 2), steps = RUT[r];
+  var r = rnd(0, RUT.length - 1), steps = RUT[r];
   if (level === 2) {
     var k = rnd(0, steps.length - 2), ans = r * 100 + k + 1;
     var others = shuffle(range(steps.length).filter(function (x) { return x !== k + 1 && x !== k; })).slice(0, 2).map(function (x) { return r * 100 + x; });
@@ -3189,7 +3326,7 @@ function genVocQ(g, level) {
   }
   var opts = shuffle([c].concat(pickOthers(n, c, k - 1, simOf(g, c))));
   var q = { correct: c, opts: opts, prompt: t("qFind", { x: vocSay(c) }), extra: cap(vocSay(c)), lastKey: c };
-  if (g.kind === "let") { q.prompt = t("qLetter", { x: vocSay(c) }); q.extra = vocSay(c); }
+  if (g.kind === "let") { q.prompt = t("qLetter", { x: vocSay(c) }); q.extra = vocSay(c); letStartQ(q, c, level); }
   if (g.kind === "snd") {
     q.prompt = t("qSnd", { s: ono(c) }); q.extra = cap(vocSay(c)) + ": " + ono(c);
     q.top = '<button type="button" class="vsnd listen" id="lsn">👂 ' + esc(t("listen")) + "</button>";
@@ -3456,7 +3593,11 @@ function s5Leave() {
   if (recAud) try { recAud.onended = recAud.onerror = null; recAud.pause(); recAud.removeAttribute("src"); recAud.load(); } catch (e) {}
   recUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); recUrls = [];
   if (V.rep) V.rep.rec = null;
+  V.recX = null;
 }
+/* recorder state: Repetir conmigo keeps its own; ABC and Hacer frases share V.recX */
+var REC_KINDS = { rep: 1, let: 1, aac: 1 };
+function recCtx() { return V.game && V.game.kind === "rep" ? V.rep : (V.recX = V.recX || { st: "idle", rec: null }); }
 
 /* ---------- (a) Repetir conmigo ---------- */
 var micOK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
@@ -3502,9 +3643,9 @@ function repPraise() {
   say(t("repGood")); reward(g, 1, 1);
 }
 function recStart() {
-  var R = V.rep; hush();
+  var R = recCtx(); hush();
   navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (st) {
-    if (V.screen !== "game" || !V.game || V.game.kind !== "rep") { st.getTracks().forEach(function (x) { x.stop(); }); return; }
+    if (V.screen !== "game" || !V.game || !REC_KINDS[V.game.kind] || recCtx() !== R) { st.getTracks().forEach(function (x) { x.stop(); }); return; }
     recSt = st; var chunks = [];
     try { recMr = new MediaRecorder(st); } catch (e) { recFail(); return; }
     recMr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
@@ -3518,8 +3659,9 @@ function recStart() {
     recTimer = setTimeout(function () { recStop(false); }, 5000);
   }, function () { recFail(); });
 }
-function recFail() { V.micDenied = true; recRelease(); if (V.rep) V.rep.st = "idle"; if (V.game && V.game.kind === "rep") { renderRep(); } }
-function recRelease() { clearTimeout(recTimer); if (recSt) recSt.getTracks().forEach(function (x) { try { x.stop(); } catch (e) {} }); recSt = null; recMr = null; if (V.rep && V.rep.st === "rec") V.rep.st = "idle"; }
+function recFail() { V.micDenied = true; recRelease(); if (V.rep) V.rep.st = "idle"; if (V.recX) V.recX.st = "idle";
+  if (V.game && V.game.kind === "rep") { renderRep(); } else { var b = document.getElementById("rRec"); if (b) b.remove(); } }
+function recRelease() { clearTimeout(recTimer); if (recSt) recSt.getTracks().forEach(function (x) { try { x.stop(); } catch (e) {} }); recSt = null; recMr = null; if (V.rep && V.rep.st === "rec") V.rep.st = "idle"; if (V.recX && V.recX.st === "rec") V.recX.st = "idle"; }
 function recStop(cancel) {
   clearTimeout(recTimer);
   if (recMr && recMr.state === "recording") { recMr._cancel = !!cancel; try { recMr.stop(); } catch (e) { recRelease(); } }
@@ -3527,7 +3669,7 @@ function recStop(cancel) {
 }
 /* re-render the buttons only (keeps the picture still) */
 function renderRepKeep() {
-  var R = V.rep, b = document.getElementById("rRec");
+  var R = recCtx(), b = document.getElementById("rRec");
   if (b) { b.className = "big primary micb" + (R.st === "rec" ? " rec" : ""); b.innerHTML = R.st === "rec" ? "⏹️ " + esc(t("repStop")) : "🎤 " + esc(t("repRec")); }
   if (R.rec && !document.getElementById("rMine") && b) {
     var m = document.createElement("button"); m.type = "button"; m.className = "big"; m.id = "rMine"; m.innerHTML = "▶️ " + esc(t("repMine"));
@@ -3535,10 +3677,10 @@ function renderRepKeep() {
   }
 }
 function playMine(thenPraise) {
-  var R = V.rep; if (!R || !R.rec) return; hush();
+  var R = recCtx(); if (!R || !R.rec) return; hush();
   if (!recAud) { recAud = new Audio(); recAud.setAttribute("playsinline", ""); }
   setBubble(t("repHearYou")); setTalking(false);
-  var fin = function () { recAud.onended = recAud.onerror = null; if (thenPraise && V.game && V.game.kind === "rep") repPraise(); };
+  var fin = function () { recAud.onended = recAud.onerror = null; if (thenPraise && V.game && V.game.kind === "rep") repPraise(); else if (thenPraise && V.game && REC_KINDS[V.game.kind]) recPraise6(); };
   recAud.onended = fin; recAud.onerror = fin;
   try { recAud.src = R.rec; recAud.volume = 1; var p = recAud.play(); if (p && p.catch) p.catch(fin); } catch (e) { fin(); }
 }
@@ -3799,6 +3941,7 @@ function s5Texts(NAME) {
   ["repIntro", "repGood", "repHearYou", "repYourTurn", "repSaid", "fbFirst", "fbThen", "fbNow", "fbHelp", "tmPick", "tmLeft1", "tmEnd", "reqIntro", "famEmpty", "famNeed2", "stPick", "stEnd", "tryAgain"].forEach(function (k) { P(t(k)); });
   for (var n = 1; n <= 10; n++) P(tmText(n));
   L().praise.forEach(P);
+  if (typeof s6Texts === "function") s6Texts().forEach(P);
   REP.forEach(function (lvl) { lvl.forEach(function (r) { P(cap(rowText(r))); }); });
   FB.forEach(function (r, i) { P(fbLabel(i)); });
   REQ_SAY.forEach(function (r) { P(r[lix()]); }); REQ.forEach(function (r) { P(rowText(r)); });
@@ -3806,9 +3949,199 @@ function s5Texts(NAME) {
   P(t("famLook", { x: NAME })); P(t("famWhere", { x: NAME }));
   return o;
 }
+
+/* ======================= v1.2 stage 6 ======================= */
+/* ---------- ABC with a picture word per letter ---------- */
+function letWords() {
+  var s = LETW[S.lang] || (isLatin() ? LETW.en : null), list = letList(); if (!s) return null;
+  var w = s.split("|").map(function (x) { var i = x.indexOf(" "); return { e: x.slice(0, i), w: x.slice(i + 1) }; });
+  return w.length === list.length ? w : null;
+}
+function abcSay(i) { var ch = letList()[i], ws = letWords(); return ws ? t("letFor", { l: ch, w: ws[i].w }) : ch; }
+function abcWordHTML(w, ch) {
+  var lw = w.w, k = lw.toLowerCase().indexOf(ch.toLowerCase());
+  if (k < 0 || !isLatin()) return esc(lw);
+  return esc(lw.slice(0, k)) + "<b>" + esc(lw.slice(k, k + ch.length)) + "</b>" + esc(lw.slice(k + ch.length));
+}
+function renderAbc(g) {
+  g = g || V.game; var list = letList(), ws = letWords(), n = list.length; V.li = (V.li % n + n) % n;
+  var i = V.li, ch = list[i], w = ws ? ws[i] : null, R = recCtx();
+  var h = topHTML(g) + heroHTML(true);
+  h += '<div class="learnbox repbox abcbox" id="lb"><span class="abcl" dir="auto">' + esc(isLatin() ? ch + " " + ch.toLowerCase() : ch) + "</span>";
+  if (w) h += '<span class="abcw"><span class="emo bigi">' + w.e + '</span><span class="lname" dir="auto">' + abcWordHTML(w, ch) + "</span></span>";
+  h += "</div>";
+  h += '<div class="repbtns">';
+  h += '<button type="button" class="big" id="rListen">🔊 ' + esc(t("repListen")) + "</button>";
+  if (micOK && !V.micDenied) h += '<button type="button" class="big primary micb' + (R.st === "rec" ? " rec" : "") + '" id="rRec">' + (R.st === "rec" ? "⏹️ " + esc(t("repStop")) : "🎤 " + esc(t("repRec"))) + "</button>";
+  if (R.rec) h += '<button type="button" class="big" id="rMine">▶️ ' + esc(t("repMine")) + "</button>";
+  h += '<button type="button" class="big said" id="rSaid">⭐ ' + esc(t("repSaid")) + "</button></div>";
+  h += '<div class="lnav"><button type="button" class="big" id="pv">' + esc(t("prev")) + '</button><span class="cnt">' + (i + 1) + "/" + n + '</span><button type="button" class="big primary" id="nx">' + esc(t("next")) + "</button></div>";
+  h += '<div class="abcstrip" dir="auto">' + list.map(function (c, k) { return '<button type="button" data-li="' + k + '"' + (k === i ? ' aria-pressed="true"' : "") + ">" + esc(c) + "</button>"; }).join("") + "</div>";
+  screenEl.innerHTML = h;
+  bindModes(); V.bubble = abcSay(i); bindHero();
+  if (!V.abcIntro) { V.abcIntro = true; setBubble(t("abcIntro")); speak(t("abcIntro")); speak(abcSay(i), true); setTimeout(function () { if (V.game && V.game.kind === "let") setBubble(abcSay(V.li)); }, 1800); }
+  else speak(abcSay(i));
+  var go = function (k) { sfx("tap"); recStop(true); V.recX = null; V.li = k; renderAbc(); var b = screenEl.querySelector(".abcstrip [aria-pressed]"); if (b && b.scrollIntoView) try { b.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} };
+  on("lb", "click", function () { say(abcSay(V.li)); });
+  on("rListen", "click", function () { sfx("tap"); say(abcSay(V.li)); });
+  on("rRec", "click", function () { if (recCtx().st === "rec") recStop(false); else recStart(); });
+  on("rMine", "click", function () { playMine(false); });
+  on("rSaid", "click", function () { recPraise6(); });
+  on("pv", "click", function () { go(V.li - 1); });
+  on("nx", "click", function () { go(V.li + 1); });
+  onAll("[data-li]", function (e) { go(+e.currentTarget.getAttribute("data-li")); });
+}
+/* play, levels 2-3: "What letter does 🐝 abeja start with?" (not for Chinese characters) */
+function letStartQ(q, c, level) {
+  var ws = letWords(); if (!ws || level < 2 || S.lang === "zh" || Math.random() < 0.5) return;
+  var w = ws[c];
+  q.prompt = t("qLetStart", { w: w.w }); q.extra = t("letFor", { l: letList()[c], w: w.w });
+  q.top = '<div class="iotop" aria-hidden="true"><span class="face">' + w.e + '</span><span class="lname" dir="auto">' + esc(w.w) + "</span></div>";
+}
+/* praise after the child says it (ABC, Hacer frases) */
+function recPraise6() {
+  var g = V.game, R = recCtx(), el = document.getElementById("lb") || document.getElementById("slots");
+  sfx("yes"); dance(); if (el) sparkle(el);
+  say(t("repGood"));
+  if (g && g.kind === "let" && !R.praised) { R.praised = true; logCount("p", letList()[V.li]); logAnswer(g, true); reward(g, 1, 1); }
+}
+
+/* ---------- Dividir (sharing equally) ---------- */
+var KIDS6 = ["🧒", "👧", "👦", "🧑", "👶"];
+function divHTML(f, show) {
+  var fs = f.a <= 6 ? 36 : f.a <= 10 ? 30 : 24, fk = f.c <= 3 ? 28 : 22;
+  var h = '<div class="mathv divv" dir="ltr" aria-hidden="true"><div class="mpics">' + pics(f.a, f.obj, 0, fs) + '</div><div class="kids">';
+  for (var i = 0; i < f.b; i++) {
+    var pl = ""; for (var k = 0; k < f.c; k++) pl += "<span>" + f.obj + "</span>";
+    h += '<span class="kid"><span class="kf">' + KIDS6[i % KIDS6.length] + '</span><span class="plate" style="font-size:' + fk + 'px" data-full="' + esc(pl) + '">' + (show ? pl : "<b>?</b>") + "</span></span>";
+  }
+  return h + '</div><div class="eq">' + f.a + " ÷ " + f.b + " = <b>" + (show ? f.c : "?") + "</b></div></div>";
+}
+function divFill() {
+  var dv = screenEl.querySelector(".divv"); if (dv) dv.classList.add("done");
+  var ps = screenEl.querySelectorAll(".divv .plate");
+  for (var i = 0; i < ps.length; i++) { ps[i].innerHTML = ps[i].getAttribute("data-full"); ps[i].classList.add("full"); }
+}
+
+/* ---------- Hacer frases: communication sentences + say it yourself ---------- */
+function frOrder(sn) { return sn.o[S.lang] || sn.c.map(function (x, i) { return i; }); }
+function frCard(c) { var lab = c[1][lix()] || c[1][0]; return { html: icon(c[0]) + '<span class="cl">' + esc(lab) + "</span>", say: lab, key: c[0] + "|" + lab }; }
+function frText(sn) { var ws = frOrder(sn).map(function (i) { return sn.c[i][1][lix()]; }); return cap(ws.join(S.lang === "zh" ? "" : " ")); }
+function genFrQ(level) {
+  var list = FR6[Math.min(level, FR6.length) - 1], k, guard = 0;
+  do { k = rnd(0, list.length - 1); } while (list.length > 1 && level + ":" + k === V.lastFr && guard++ < 20);
+  V.lastFr = level + ":" + k;
+  var sn = list[k], target = frOrder(sn).map(function (i) { return frCard(sn.c[i]); });
+  var pool = target.map(function (c) { return { html: c.html, say: c.say, key: c.key }; });
+  if (level >= 2) {
+    var keys = target.map(function (c) { return c.key; }), cand = [];
+    FR6.forEach(function (lvl) { lvl.forEach(function (s2) { s2.c.forEach(function (c) { var x = frCard(c); if (keys.indexOf(x.key) < 0 && target.every(function (tc) { return tc.html.indexOf(c[0]) < 0; })) cand.push(x); }); }); });
+    if (cand.length) pool.push(cand[rnd(0, cand.length - 1)]);
+  }
+  var sentence = frText(sn);
+  return { mode: "order", target: target, pool: null, raw: pool, final: sentence, prompt: t("aacBuild", { x: sentence }) };
+}
+function frAfter(q) {
+  var nx = document.getElementById("nx"); if (!nx) return;
+  V.recX = null; var R = recCtx();
+  var d = document.createElement("div"); d.className = "repbtns frbtns";
+  d.innerHTML = '<button type="button" class="big" id="rListen">🔊 ' + esc(t("repListen")) + "</button>" +
+    (micOK && !V.micDenied ? '<button type="button" class="big primary micb" id="rRec">🎤 ' + esc(t("repRec")) + "</button>" : "");
+  nx.parentNode.insertBefore(d, nx);
+  speak(t("frSay"), true);
+  on("rListen", "click", function () { sfx("tap"); say(q.final); });
+  on("rRec", "click", function () { if (R.st === "rec") recStop(false); else recStart(); });
+  var nb = nx.cloneNode(true); nx.parentNode.replaceChild(nb, nx);
+  nb.addEventListener("click", function () { sfx("tap"); recStop(true); V.recX = null; newQuestion(); });
+}
+
+/* ---------- Trazar: trace letters and numbers with a finger ---------- */
+S5.trace = function (g) { if (!V.tr) V.tr = { set: "let", i: 0 }; V.tr.done = false; renderTrace(g, true); };
+function trList() { return V.tr.set === "num" ? ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] : letList(); }
+function trPrompt() { var ch = trList()[V.tr.i]; return t(V.tr.set === "num" ? "trNum" : "trLet", { x: ch }); }
+function renderTrace(g, intro) {
+  g = g || V.game; var T0 = V.tr, list = trList(), n = list.length; T0.i = (T0.i % n + n) % n; T0.done = false;
+  var h = s5Title(g) + '<div class="modes"><button type="button" data-ts="let" aria-pressed="' + (T0.set === "let") + '">🔤 ' + esc(t("g_let")) + '</button><button type="button" data-ts="num" aria-pressed="' + (T0.set === "num") + '">🔢 ' + esc(t("g_num")) + "</button></div>";
+  h += heroHTML(true) + '<div class="trbox" id="trbox"><canvas id="trc" aria-label="' + esc(trPrompt()) + '"></canvas></div>';
+  h += '<div class="repbtns trbtns"><button type="button" class="big" id="tListen">🔊 ' + esc(t("repListen")) + '</button><button type="button" class="big" id="tClr">🧽 ' + esc(t("trClear")) + '</button><button type="button" class="big said" id="tDone">✅ ' + esc(t("trDoneBtn")) + "</button></div>";
+  h += '<div class="lnav"><button type="button" class="big" id="pv">' + esc(t("prev")) + '</button><span class="cnt">' + (T0.i + 1) + "/" + n + '</span><button type="button" class="big primary" id="nx">' + esc(t("next")) + "</button></div>";
+  screenEl.innerHTML = h;
+  V.bubble = trPrompt(); bindHero(); speak(V.bubble);
+  trSetup(list[T0.i]);
+  onAll("[data-ts]", function (e) { sfx("tap"); T0.set = e.currentTarget.getAttribute("data-ts"); T0.i = 0; renderTrace(); });
+  on("tListen", "click", function () { sfx("tap"); speak(trPrompt()); });
+  on("tClr", "click", function () { sfx("tap"); trClear(); });
+  on("tDone", "click", function () { trCheck(true); });
+  on("pv", "click", function () { sfx("tap"); T0.i--; renderTrace(); });
+  on("nx", "click", function () { sfx("tap"); T0.i++; renderTrace(); });
+}
+var TRC = null;
+function trSetup(ch) {
+  var cv = document.getElementById("trc"), box = document.getElementById("trbox"); if (!cv || !box) return;
+  var W = Math.max(240, Math.min(420, box.clientWidth || 340)), H = Math.round(W * 0.82), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  var x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var fsz = Math.round(H * (ch.length > 1 ? 0.62 : 0.8)), font = "800 " + fsz + 'px "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Noto Sans", Arial, sans-serif';
+  /* mask of the glyph, sampled on a grid */
+  var m = document.createElement("canvas"); m.width = W; m.height = H; var mx = m.getContext("2d");
+  mx.font = font; mx.textAlign = "center"; mx.textBaseline = "middle"; mx.fillStyle = "#000"; mx.fillText(ch, W / 2, H / 2 + fsz * 0.04);
+  var md = mx.getImageData(0, 0, W, H).data, inPts = [], outPts = [], step = 6;
+  for (var yy = 0; yy < H; yy += step) for (var xx = 0; xx < W; xx += step) (md[(yy * W + xx) * 4 + 3] > 128 ? inPts : outPts).push([xx, yy]);
+  TRC = { cv: cv, x: x, W: W, H: H, dpr: dpr, ch: ch, font: font, fsz: fsz, inPts: inPts, outPts: outPts, ink: document.createElement("canvas"), drawing: false, last: null };
+  TRC.ink.width = W; TRC.ink.height = H;
+  trDraw();
+  var pos = function (e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener("pointerdown", function (e) { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} TRC.drawing = true; TRC.last = pos(e); trLine(TRC.last, TRC.last); });
+  cv.addEventListener("pointermove", function (e) { if (!TRC.drawing) return; e.preventDefault(); var p = pos(e); trLine(TRC.last, p); TRC.last = p; });
+  var up = function () { if (!TRC.drawing) return; TRC.drawing = false; trCheck(false); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); cv.addEventListener("pointerleave", up);
+}
+function trDraw() {
+  var T = TRC, x = T.x; x.clearRect(0, 0, T.W, T.H);
+  x.font = T.font; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = T.done ? "#CFE6CF" : "#EFE6D8"; x.fillText(T.ch, T.W / 2, T.H / 2 + T.fsz * 0.04);
+  x.setLineDash([6, 8]); x.lineWidth = 2.5; x.strokeStyle = "#B9A88F"; x.strokeText(T.ch, T.W / 2, T.H / 2 + T.fsz * 0.04); x.setLineDash([]);
+  x.drawImage(T.ink, 0, 0, T.W, T.H);
+}
+function trLine(a, b) {
+  var T = TRC, ix = T.ink.getContext("2d");
+  ix.strokeStyle = "#5A8FBF"; ix.lineWidth = Math.max(18, T.fsz * 0.11); ix.lineCap = "round"; ix.lineJoin = "round";
+  ix.beginPath(); ix.moveTo(a[0], a[1]); ix.lineTo(b[0] + 0.01, b[1]); ix.stroke(); trDraw();
+}
+function trClear() { if (!TRC) return; TRC.ink.getContext("2d").clearRect(0, 0, TRC.W, TRC.H); TRC.done = false; V.tr.done = false; trDraw(); }
+function trScore() {
+  var T = TRC, d = T.ink.getContext("2d").getImageData(0, 0, T.W, T.H).data, hit = 0, out = 0;
+  T.inPts.forEach(function (p) { if (d[(p[1] * T.W + p[0]) * 4 + 3] > 0) hit++; });
+  T.outPts.forEach(function (p) { if (d[(p[1] * T.W + p[0]) * 4 + 3] > 0) out++; });
+  return { cov: T.inPts.length ? hit / T.inPts.length : 0, out: T.inPts.length ? out / T.inPts.length : 9 };
+}
+function trCheck(asked) {
+  if (!TRC || V.tr.done) return;
+  var s = trScore(), good = s.out < 2.2 && s.cov >= (asked ? 0.5 : 0.72);
+  if (good) {
+    V.tr.done = true; TRC.done = true; trDraw();
+    var g = V.game; sfx("yes"); dance(); sparkle(TRC.cv); say(t("trGood")); logAnswer(g, true); reward(g, 1, 1);
+    var nx = document.getElementById("nx"); if (nx) nx.classList.add("pulse");
+  } else if (asked) { sfx("soft"); say(s.out >= 2.2 ? t("trClear") + ". " + trPrompt() : t("trKeep")); }
+}
+
+/* every fixed phrase the stage-6 games can say (for recorded clips) */
+function s6Texts() {
+  var o = [], P = function (x) { if (x) o.push(String(x)); }, lang = S.lang;
+  ["abcIntro", "trGood", "trKeep", "frSay", "repGood", "trClear"].forEach(function (k) { P(t(k)); });
+  var list = letList(), ws = letWords();
+  list.forEach(function (ch, i) { P(ch); P(t("trLet", { x: ch })); if (ws) { P(t("letFor", { l: ch, w: ws[i].w })); if (lang !== "zh") P(t("qLetStart", { w: ws[i].w })); } });
+  for (var n = 1; n <= 10; n++) P(t("trNum", { x: n }));
+  for (var b = 2; b <= 5; b++) for (var c = 1; c <= 5; c++) if (b * c <= 15) { P(t("qDiv", { a: b * c, b: b })); P(t("eqDiv", { a: b * c, b: b, c: c })); }
+  FR6.forEach(function (lvl) { lvl.forEach(function (sn) { P(frText(sn)); P(t("aacBuild", { x: frText(sn) })); sn.c.forEach(function (c) { P(c[1][lix()]); }); }); });
+  RUT.slice(3).forEach(function (st) { st.forEach(function (r) { P(rowText(r)); }); });
+  (L().R || []).slice(3).forEach(P);
+  [t("g_div"), t("g_trace")].forEach(P);
+  return o;
+}
 window.AJ = { S: S, V: V, clipPlan: function (x) { return CLIPCORE.plan(x, clipHas, S.name || ""); }, clipsReady: function (l) { return !!CLIPS[l || S.lang]; }, pack: function (l) { var P = PACK[l || S.lang]; return P ? { parts: P.parts.length, loaded: P.buf.filter(Boolean).length, bad: P.bad, clips: Object.keys(CLIPS[l || S.lang]).length } : null; }, useClips: function () { return useClips(); }, voiceFor: findVoice, setLang: function (c) { if (TR[c]) { S.lang = c; save(); applyLang(); route(); } }, save: save, home: renderHome, openGame: openGame, stickers: renderStickers, settings: renderSettings, report: renderReport, LOG: function () { return LOG; },
   /* hooks for future games (Frases, Rutinas): data stays in localStorage only */
-  logWord: function (w) { logCount("w", w); }, logSentence: function (s) { logCount("s", s); }, logRoutine: function (i) { logCount("r", i); }, s5Texts: s5Texts, famEdit: function () { renderFamEdit(); } };
+  logWord: function (w) { logCount("w", w); }, logSentence: function (s) { logCount("s", s); }, logRoutine: function (i) { logCount("r", i); }, s5Texts: s5Texts, s6Texts: s6Texts, famEdit: function () { renderFamEdit(); } };
 boot();
 })();
 
