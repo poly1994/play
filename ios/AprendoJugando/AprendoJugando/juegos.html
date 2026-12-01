@@ -453,6 +453,28 @@ button.lvl{border:0;background:transparent;padding:4px 0;cursor:pointer;font:inh
 .ptc{width:44px;height:44px;border-radius:50%;border:3px solid transparent;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .ptc.on{border-color:#3D3A36;transform:scale(1.08)}
 .ptc.rain{background:conic-gradient(#D86A6A,#E8964F,#E8C84A,#6BA56B,#5A8FBF,#8B7BB8,#D86A6A);font-size:1.3rem}
+/* v1.3: Idiomas */
+.langpick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px;justify-content:center}
+.langpick .lpb{min-height:48px;padding:6px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);
+  font-size:.95rem;font-weight:700;color:inherit;display:flex;align-items:center;gap:6px;line-height:1.1}
+.langpick .lpb .fl{font-size:1.25rem}
+.langpick .lpb[aria-pressed="true"]{background:#DCEAF5;border-color:#8FB3D3;box-shadow:0 0 0 2px rgba(143,179,211,.35)}
+.langgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.langcard{border:1px solid var(--line);background:var(--card);border-radius:22px;box-shadow:var(--shadow);
+  min-height:148px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.langcard[aria-pressed="true"]{background:#EEF6F1;border-color:#A9CFA9;box-shadow:0 0 0 3px rgba(123,168,130,.28)}
+.langic{font-size:3.4rem;line-height:1;display:grid;place-items:center;min-height:72px}
+.langic .svgi{width:72px;height:72px;display:block}
+.langic .svgi svg{width:100%;height:100%}
+.langsw{width:64px;height:64px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.12);border:3px solid rgba(255,255,255,.7)}
+.langw{display:flex;flex-direction:column;align-items:center;gap:0;min-height:1.2em;text-align:center}
+.langw .tgt{font-size:1.35rem;font-weight:800;color:#3F6F86;line-height:1.2}
+.langw .home{font-size:1.05rem;font-weight:700;color:var(--ink-soft);line-height:1.2}
+.choices .langic{font-size:3rem;min-height:64px}
+.choices .langsw{width:56px;height:56px}
+.choices .langwords{margin-top:4px;font-size:.95rem;font-weight:700;line-height:1.2;text-align:center}
+.choices .langwords .tgt{color:#3F6F86;font-weight:800;display:block}
+.choices .langwords .home{color:var(--ink-soft);display:block}
 </style>
 </head>
 <body>
@@ -2131,6 +2153,145 @@ bus: ["autobús", "bus", "ônibus", "bus", "Bus", "autobus", "公交车", "バ�
 starry: ["luna y estrellas", "moon and stars", "lua e estrelas", "lune et étoiles", "Mond und Sterne", "luna e stelle", "月亮和星星", "つきと ほし", "달과 별", "القمر والنجوم", "चाँद और तारे", "buwan at mga bituin"],
 castle: ["castillo", "castle", "castelo", "château", "Schloss", "castello", "城堡", "おしろ", "성", "قلعة", "किला", "kastilyo"]
 };
+/* v1.3: Idiomas — picture words in 12 languages. Order of w: es en pt fr de it zh ja ko ar hi tl */
+var TR11_ROWS = {
+g_lang: ["Idiomas", "Languages", "Idiomas", "Langues", "Sprachen", "Lingue", "语言", "ことば", "언어", "اللغات", "भाषाएँ", "Mga Wika"],
+langIntro: ["Toca un dibujo. Primero lo oyes en {x}, luego en {y}.", "Tap a picture. First you hear it in {x}, then in {y}.", "Toque um desenho. Primeiro você ouve em {x}, depois em {y}.", "Touche un dessin. Tu l'entends d'abord en {x}, puis en {y}.", "Tippe auf ein Bild. Zuerst hörst du es auf {x}, dann auf {y}.", "Tocca un disegno. Prima lo senti in {x}, poi in {y}.", "点一张图画。先听{x}，再听{y}。", "えを タッチしてね。はじめは {x}、つぎは {y} で きこえるよ。", "그림을 누르세요. 먼저 {x}로 듣고, 다음에 {y}로 들어요.", "المس صورة. تسمعها أولاً ب{x} ثم ب{y}.", "एक तस्वीर दबाओ। पहले {x} में सुनो, फिर {y} में।", "I-tap ang isang larawan. Una ay marinig mo sa {x}, tapos sa {y}."],
+langPick: ["¿Qué idioma quieres aprender?", "Which language do you want to learn?", "Qual idioma você quer aprender?", "Quelle langue veux-tu apprendre ?", "Welche Sprache möchtest du lernen?", "Quale lingua vuoi imparare?", "你想学哪种语言？", "どの ことばを まなぶ？", "어떤 언어를 배울까요?", "أي لغة تريد أن تتعلم؟", "तुम कौन सी भाषा सीखना चाहते हो?", "Anong wika ang gusto mong matutunan?"],
+langListen: ["Escucha y toca el dibujo.", "Listen and tap the picture.", "Escute e toque o desenho.", "Écoute et touche le dessin.", "Hör zu und tippe auf das Bild.", "Ascolta e tocca il disegno.", "听一听，点正确的图画。", "きいて、えを タッチしてね。", "듣고 그림을 누르세요.", "استمع والمس الصورة.", "सुनो और तस्वीर दबाओ।", "Makinig at i-tap ang larawan."]
+};
+LO.forEach(function (l, li) { Object.keys(TR11_ROWS).forEach(function (k) { TR[l][k] = TR11_ROWS[k][li]; }); });
+
+/* language names in each app language, same LO order */
+var LANG8_NAMES = {
+es: ["español", "inglés", "portugués", "francés", "alemán", "italiano", "chino", "japonés", "coreano", "árabe", "hindi", "tagalo"],
+en: ["Spanish", "English", "Portuguese", "French", "German", "Italian", "Chinese", "Japanese", "Korean", "Arabic", "Hindi", "Tagalog"],
+pt: ["espanhol", "inglês", "português", "francês", "alemão", "italiano", "chinês", "japonês", "coreano", "árabe", "hindi", "tagalo"],
+fr: ["espagnol", "anglais", "portugais", "français", "allemand", "italien", "chinois", "japonais", "coréen", "arabe", "hindi", "tagalog"],
+de: ["Spanisch", "Englisch", "Portugiesisch", "Französisch", "Deutsch", "Italienisch", "Chinesisch", "Japanisch", "Koreanisch", "Arabisch", "Hindi", "Tagalog"],
+it: ["spagnolo", "inglese", "portoghese", "francese", "tedesco", "italiano", "cinese", "giapponese", "coreano", "arabo", "hindi", "tagalog"],
+zh: ["西班牙语", "英语", "葡萄牙语", "法语", "德语", "意大利语", "中文", "日语", "韩语", "阿拉伯语", "印地语", "他加禄语"],
+ja: ["スペインご", "えいご", "ポルトガルご", "フランスご", "ドイツご", "イタリアご", "ちゅうごくご", "にほんご", "かんこくご", "アラビアご", "ヒンディーご", "タガログご"],
+ko: ["스페인어", "영어", "포르투갈어", "프랑스어", "독일어", "이탈리아어", "중국어", "일본어", "한국어", "아랍어", "힌디어", "타갈로그어"],
+ar: ["الإسبانية", "الإنجليزية", "البرتغالية", "الفرنسية", "الألمانية", "الإيطالية", "الصينية", "اليابانية", "الكورية", "العربية", "الهندية", "التاغالوغية"],
+hi: ["स्पैनिश", "अंग्रेज़ी", "पुर्तगाली", "फ़्रेंच", "जर्मन", "इतालवी", "चीनी", "जापानी", "कोरियाई", "अरबी", "हिन्दी", "तागालोग"],
+tl: ["Espanyol", "Ingles", "Portuges", "Pranses", "Aleman", "Italyano", "Tsino", "Hapon", "Koreano", "Arabiko", "Hindi", "Tagalog"]
+};
+
+/* Picture words. cat: hi col fam ani bod food obj. w follows LO. */
+var LANG8 = [
+  /* greetings — 12 */
+  { id: "hello", cat: "hi", ic: "🙋", w: ["hola", "hello", "olá", "salut", "hallo", "ciao", "你好", "こんにちは", "안녕", "مرحبا", "नमस्ते", "kamusta"] },
+  { id: "goodbye", cat: "hi", ic: "👋", w: ["adiós", "goodbye", "tchau", "au revoir", "tschüss", "arrivederci", "再见", "さようなら", "잘 가", "مع السلامة", "अलविदा", "paalam"] },
+  { id: "please", cat: "hi", ic: "🙏", w: ["por favor", "please", "por favor", "s'il te plaît", "bitte", "per favore", "请", "おねがい", "부탁해요", "من فضلك", "कृपया", "pakiusap"] },
+  { id: "thanks", cat: "hi", ic: "😊", w: ["gracias", "thank you", "obrigado", "merci", "danke", "grazie", "谢谢", "ありがとう", "고마워", "شكرا", "धन्यवाद", "salamat"] },
+  { id: "yes", cat: "hi", ic: "👍", w: ["sí", "yes", "sim", "oui", "ja", "sì", "对", "はい", "네", "نعم", "हाँ", "oo"] },
+  { id: "no", cat: "hi", ic: "👎", w: ["no", "no", "não", "non", "nein", "no", "不是", "いいえ", "아니요", "لا", "नहीं", "hindi"] },
+  { id: "morning", cat: "hi", ic: "🌅", w: ["buenos días", "good morning", "bom dia", "bonjour", "guten Morgen", "buongiorno", "早上好", "おはよう", "좋은 아침", "صباح الخير", "सुप्रभात", "magandang umaga"] },
+  { id: "night", cat: "hi", ic: "😴", w: ["buenas noches", "good night", "boa noite", "bonne nuit", "gute Nacht", "buonanotte", "晚安", "おやすみ", "잘 자", "تصبح على خير", "शुभरात्रि", "magandang gabi"] },
+  { id: "sorry", cat: "hi", ic: "😔", w: ["lo siento", "sorry", "desculpa", "pardon", "tut mir leid", "scusa", "对不起", "ごめんね", "미안해", "آسف", "माफ़ करो", "pasensya"] },
+  { id: "love", cat: "hi", ic: "❤️", w: ["te quiero", "I love you", "eu te amo", "je t'aime", "ich hab dich lieb", "ti voglio bene", "我爱你", "だいすき", "사랑해", "أحبك", "मुझे तुमसे प्यार है", "mahal kita"] },
+  { id: "howare", cat: "hi", ic: "🤗", w: ["¿cómo estás?", "how are you", "como vai", "ça va", "wie geht's", "come stai", "你好吗", "げんき？", "잘 지내", "كيف حالك", "कैसे हो", "kamusta ka"] },
+  { id: "welcome", cat: "hi", ic: "🤝", w: ["de nada", "you're welcome", "de nada", "de rien", "gern geschehen", "prego", "不客气", "どういたしまして", "천만에요", "عفوا", "कोई बात नहीं", "walang anuman"] },
+  /* colors — 8, same words as the Colores game */
+  { id: "red", cat: "col", ic: "", col: "#D86A6A", w: ["rojo", "red", "vermelho", "rouge", "rot", "rosso", "红色", "あか", "빨간색", "أحمر", "लाल", "pula"] },
+  { id: "blue", cat: "col", ic: "", col: "#5A8FBF", w: ["azul", "blue", "azul", "bleu", "blau", "blu", "蓝色", "あお", "파란색", "أزرق", "नीला", "asul"] },
+  { id: "yellow", cat: "col", ic: "", col: "#E8C84A", w: ["amarillo", "yellow", "amarelo", "jaune", "gelb", "giallo", "黄色", "きいろ", "노란색", "أصفر", "पीला", "dilaw"] },
+  { id: "green", cat: "col", ic: "", col: "#6BA56B", w: ["verde", "green", "verde", "vert", "grün", "verde", "绿色", "みどり", "초록색", "أخضر", "हरा", "berde"] },
+  { id: "orange", cat: "col", ic: "", col: "#E8964F", w: ["naranja", "orange", "laranja", "orange", "orange", "arancione", "橙色", "オレンジ", "주황색", "برتقالي", "नारंगी", "kahel"] },
+  { id: "purple", cat: "col", ic: "", col: "#8B7BB8", w: ["morado", "purple", "roxo", "violet", "lila", "viola", "紫色", "むらさき", "보라색", "بنفسجي", "बैंगनी", "lila"] },
+  { id: "pink", cat: "col", ic: "", col: "#EEA0B6", w: ["rosa", "pink", "rosa", "rose", "rosa", "rosa", "粉色", "ピンク", "분홍색", "وردي", "गुलाबी", "rosas"] },
+  { id: "brown", cat: "col", ic: "", col: "#8A6542", w: ["café", "brown", "marrom", "marron", "braun", "marrone", "棕色", "ちゃいろ", "갈색", "بني", "भूरा", "kayumanggi"] },
+  /* food first so Oscarito can learn "apple" early — 22 */
+  { id: "apple", cat: "food", ic: "🍎", w: ["manzana", "apple", "maçã", "pomme", "Apfel", "mela", "苹果", "りんご", "사과", "تفاحة", "सेब", "mansanas"] },
+  { id: "banana", cat: "food", ic: "🍌", w: ["plátano", "banana", "banana", "banane", "Banane", "banana", "香蕉", "バナナ", "바나나", "موزة", "केला", "saging"] },
+  { id: "grapes", cat: "food", ic: "🍇", w: ["uvas", "grapes", "uvas", "raisin", "Trauben", "uva", "葡萄", "ぶどう", "포도", "عنب", "अंगूर", "ubas"] },
+  { id: "strawberry", cat: "food", ic: "🍓", w: ["fresa", "strawberry", "morango", "fraise", "Erdbeere", "fragola", "草莓", "いちご", "딸기", "فراولة", "स्ट्रॉबेरी", "strawberry"] },
+  { id: "watermelon", cat: "food", ic: "🍉", w: ["sandía", "watermelon", "melancia", "pastèque", "Wassermelone", "anguria", "西瓜", "すいか", "수박", "بطيخ", "तरबूज़", "pakwan"] },
+  { id: "pineapple", cat: "food", ic: "🍍", w: ["piña", "pineapple", "abacaxi", "ananas", "Ananas", "ananas", "菠萝", "パイナップル", "파인애플", "أناناس", "अनानास", "pinya"] },
+  { id: "mango", cat: "food", ic: "🥭", w: ["mango", "mango", "manga", "mangue", "Mango", "mango", "芒果", "マンゴー", "망고", "مانجو", "आम", "mangga"] },
+  { id: "pear", cat: "food", ic: "🍐", w: ["pera", "pear", "pera", "poire", "Birne", "pera", "梨", "なし", "배", "كمثرى", "नाशपाती", "peras"] },
+  { id: "lemon", cat: "food", ic: "🍋", w: ["limón", "lemon", "limão", "citron", "Zitrone", "limone", "柠檬", "レモン", "레몬", "ليمون", "नींबू", "lemon"] },
+  { id: "cherries", cat: "food", ic: "🍒", w: ["cerezas", "cherries", "cerejas", "cerises", "Kirschen", "ciliegie", "樱桃", "さくらんぼ", "체리", "كرز", "चेरी", "seresa"] },
+  { id: "peach", cat: "food", ic: "🍑", w: ["durazno", "peach", "pêssego", "pêche", "Pfirsich", "pesca", "桃子", "もも", "복숭아", "خوخ", "आड़ू", "milokoton"] },
+  { id: "coconut", cat: "food", ic: "🥥", w: ["coco", "coconut", "coco", "noix de coco", "Kokosnuss", "cocco", "椰子", "ココナッツ", "코코넛", "جوز الهند", "नारियल", "niyog"] },
+  { id: "water", cat: "food", ic: "💧", w: ["agua", "water", "água", "eau", "Wasser", "acqua", "水", "みず", "물", "ماء", "पानी", "tubig"] },
+  { id: "milk", cat: "food", ic: "🥛", w: ["leche", "milk", "leite", "lait", "Milch", "latte", "牛奶", "ぎゅうにゅう", "우유", "حليب", "दूध", "gatas"] },
+  { id: "juice", cat: "food", ic: "🧃", w: ["jugo", "juice", "suco", "jus", "Saft", "succo", "果汁", "ジュース", "주스", "عصير", "जूस", "juice"] },
+  { id: "cookie", cat: "food", ic: "🍪", w: ["galleta", "cookie", "biscoito", "biscuit", "Keks", "biscotto", "饼干", "クッキー", "쿠키", "بسكويت", "बिस्कुट", "biskwit"] },
+  { id: "bread", cat: "food", ic: "🍞", w: ["pan", "bread", "pão", "pain", "Brot", "pane", "面包", "パン", "빵", "خبز", "ब्रेड", "tinapay"] },
+  { id: "egg", cat: "food", ic: "🥚", w: ["huevo", "egg", "ovo", "œuf", "Ei", "uovo", "鸡蛋", "たまご", "달걀", "بيضة", "अंडा", "itlog"] },
+  { id: "rice", cat: "food", ic: "🍚", w: ["arroz", "rice", "arroz", "riz", "Reis", "riso", "米饭", "ごはん", "밥", "أرز", "चावल", "kanin"] },
+  { id: "cheese", cat: "food", ic: "🧀", w: ["queso", "cheese", "queijo", "fromage", "Käse", "formaggio", "奶酪", "チーズ", "치즈", "جبن", "चीज़", "keso"] },
+  { id: "pizza", cat: "food", ic: "🍕", w: ["pizza", "pizza", "pizza", "pizza", "Pizza", "pizza", "披萨", "ピザ", "피자", "بيتزا", "पिज़्ज़ा", "pizza"] },
+  { id: "icecream", cat: "food", ic: "🍦", w: ["helado", "ice cream", "sorvete", "glace", "Eis", "gelato", "冰淇淋", "アイス", "아이스크림", "مثلجات", "आइसक्रीम", "sorbetes"] },
+  /* family — 10 */
+  { id: "mom", cat: "fam", ic: "👩", w: ["mamá", "mom", "mãe", "maman", "Mama", "mamma", "妈妈", "ママ", "엄마", "ماما", "मम्मी", "nanay"] },
+  { id: "dad", cat: "fam", ic: "👨", w: ["papá", "dad", "pai", "papa", "Papa", "papà", "爸爸", "パパ", "아빠", "بابا", "पापा", "tatay"] },
+  { id: "baby", cat: "fam", ic: "👶", w: ["bebé", "baby", "bebê", "bébé", "Baby", "bebè", "宝宝", "あかちゃん", "아기", "طفل رضيع", "बच्चा", "sanggol"] },
+  { id: "brother", cat: "fam", ic: "👦", w: ["hermano", "brother", "irmão", "frère", "Bruder", "fratello", "哥哥", "おにいちゃん", "형", "أخ", "भाई", "kuya"] },
+  { id: "sister", cat: "fam", ic: "👧", w: ["hermana", "sister", "irmã", "sœur", "Schwester", "sorella", "姐姐", "おねえちゃん", "누나", "أخت", "बहन", "ate"] },
+  { id: "grandpa", cat: "fam", ic: "👴", w: ["abuelo", "grandpa", "avô", "papi", "Opa", "nonno", "爷爷", "おじいちゃん", "할아버지", "جد", "दादा", "lolo"] },
+  { id: "grandma", cat: "fam", ic: "👵", w: ["abuela", "grandma", "avó", "mamie", "Oma", "nonna", "奶奶", "おばあちゃん", "할머니", "جدة", "दादी", "lola"] },
+  { id: "uncle", cat: "fam", ic: "🧔", w: ["tío", "uncle", "tio", "oncle", "Onkel", "zio", "叔叔", "おじさん", "삼촌", "عم", "चाचा", "tito"] },
+  { id: "aunt", cat: "fam", ic: "👩‍🦱", w: ["tía", "aunt", "tia", "tante", "Tante", "zia", "阿姨", "おばさん", "이모", "عمة", "चाची", "tita"] },
+  { id: "family", cat: "fam", ic: "👨‍👩‍👧‍👦", w: ["familia", "family", "família", "famille", "Familie", "famiglia", "家人", "かぞく", "가족", "عائلة", "परिवार", "pamilya"] },
+  /* animals — 16 */
+  { id: "cow", cat: "ani", ic: "🐮", w: ["vaca", "cow", "vaca", "vache", "Kuh", "mucca", "牛", "うし", "소", "بقرة", "गाय", "baka"] },
+  { id: "dog", cat: "ani", ic: "🐶", w: ["perro", "dog", "cachorro", "chien", "Hund", "cane", "狗", "いぬ", "강아지", "كلب", "कुत्ता", "aso"] },
+  { id: "cat", cat: "ani", ic: "🐱", w: ["gato", "cat", "gato", "chat", "Katze", "gatto", "猫", "ねこ", "고양이", "قطة", "बिल्ली", "pusa"] },
+  { id: "duck", cat: "ani", ic: "🦆", w: ["pato", "duck", "pato", "canard", "Ente", "anatra", "鸭子", "あひる", "오리", "بطة", "बत्तख", "bibe"] },
+  { id: "sheep", cat: "ani", ic: "🐑", w: ["oveja", "sheep", "ovelha", "mouton", "Schaf", "pecora", "羊", "ひつじ", "양", "خروف", "भेड़", "tupa"] },
+  { id: "horse", cat: "ani", ic: "🐴", w: ["caballo", "horse", "cavalo", "cheval", "Pferd", "cavallo", "马", "うま", "말", "حصان", "घोड़ा", "kabayo"] },
+  { id: "lion", cat: "ani", ic: "🦁", w: ["león", "lion", "leão", "lion", "Löwe", "leone", "狮子", "ライオン", "사자", "أسد", "शेर", "leon"] },
+  { id: "frog", cat: "ani", ic: "🐸", w: ["rana", "frog", "sapo", "grenouille", "Frosch", "rana", "青蛙", "かえる", "개구리", "ضفدع", "मेंढक", "palaka"] },
+  { id: "bird", cat: "ani", ic: "🐦", w: ["pájaro", "bird", "pássaro", "oiseau", "Vogel", "uccello", "鸟", "とり", "새", "طائر", "चिड़िया", "ibon"] },
+  { id: "fish", cat: "ani", ic: "🐟", w: ["pez", "fish", "peixe", "poisson", "Fisch", "pesce", "鱼", "さかな", "물고기", "سمكة", "मछली", "isda"] },
+  { id: "butterfly", cat: "ani", ic: "🦋", w: ["mariposa", "butterfly", "borboleta", "papillon", "Schmetterling", "farfalla", "蝴蝶", "ちょうちょ", "나비", "فراشة", "तितली", "paruparo"] },
+  { id: "rabbit", cat: "ani", ic: "🐰", w: ["conejo", "rabbit", "coelho", "lapin", "Hase", "coniglio", "兔子", "うさぎ", "토끼", "أرنب", "खरगोश", "kuneho"] },
+  { id: "elephant", cat: "ani", ic: "🐘", w: ["elefante", "elephant", "elefante", "éléphant", "Elefant", "elefante", "大象", "ぞう", "코끼리", "فيل", "हाथी", "elepante"] },
+  { id: "giraffe", cat: "ani", ic: "🦒", w: ["jirafa", "giraffe", "girafa", "girafe", "Giraffe", "giraffa", "长颈鹿", "きりん", "기린", "زرافة", "जिराफ़", "siriya"] },
+  { id: "penguin", cat: "ani", ic: "🐧", w: ["pingüino", "penguin", "pinguim", "pingouin", "Pinguin", "pinguino", "企鹅", "ペンギン", "펭귄", "بطريق", "पेंगुइन", "penguin"] },
+  { id: "turtle", cat: "ani", ic: "🐢", w: ["tortuga", "turtle", "tartaruga", "tortue", "Schildkröte", "tartaruga", "乌龟", "かめ", "거북이", "سلحفاة", "कछुआ", "pagong"] },
+  /* body — 12 */
+  { id: "head", cat: "bod", ic: "svg:head", w: ["cabeza", "head", "cabeça", "tête", "Kopf", "testa", "头", "あたま", "머리", "رأس", "सिर", "ulo"] },
+  { id: "face", cat: "bod", ic: "🙂", w: ["cara", "face", "rosto", "visage", "Gesicht", "viso", "脸", "かお", "얼굴", "وجه", "चेहरा", "mukha"] },
+  { id: "eyes", cat: "bod", ic: "👀", w: ["ojos", "eyes", "olhos", "yeux", "Augen", "occhi", "眼睛", "め", "눈", "عيون", "आँखें", "mata"] },
+  { id: "nose", cat: "bod", ic: "👃", w: ["nariz", "nose", "nariz", "nez", "Nase", "naso", "鼻子", "はな", "코", "أنف", "नाक", "ilong"] },
+  { id: "mouth", cat: "bod", ic: "👄", w: ["boca", "mouth", "boca", "bouche", "Mund", "bocca", "嘴巴", "くち", "입", "فم", "मुँह", "bibig"] },
+  { id: "ears", cat: "bod", ic: "👂", w: ["orejas", "ears", "orelhas", "oreilles", "Ohren", "orecchie", "耳朵", "みみ", "귀", "أذنان", "कान", "tainga"] },
+  { id: "teeth", cat: "bod", ic: "🦷", w: ["dientes", "teeth", "dentes", "dents", "Zähne", "denti", "牙齿", "は", "이빨", "أسنان", "दाँत", "ngipin"] },
+  { id: "tongue", cat: "bod", ic: "👅", w: ["lengua", "tongue", "língua", "langue", "Zunge", "lingua", "舌头", "した", "혀", "لسان", "जीभ", "dila"] },
+  { id: "hands", cat: "bod", ic: "🖐️", w: ["manos", "hands", "mãos", "mains", "Hände", "mani", "手", "て", "손", "يدان", "हाथ", "kamay"] },
+  { id: "arm", cat: "bod", ic: "💪", w: ["brazo", "arm", "braço", "bras", "Arm", "braccio", "胳膊", "うで", "팔", "ذراع", "बाँह", "braso"] },
+  { id: "tummy", cat: "bod", ic: "svg:belly", w: ["panza", "tummy", "barriga", "ventre", "Bauch", "pancia", "肚子", "おなか", "배", "بطن", "पेट", "tiyan"] },
+  { id: "feet", cat: "bod", ic: "🦶", w: ["pies", "feet", "pés", "pieds", "Füße", "piedi", "脚", "あし", "발", "قدمان", "पैर", "paa"] },
+  /* everyday — 24 */
+  { id: "house", cat: "obj", ic: "🏠", w: ["casa", "house", "casa", "maison", "Haus", "casa", "房子", "いえ", "집", "بيت", "घर", "bahay"] },
+  { id: "door", cat: "obj", ic: "🚪", w: ["puerta", "door", "porta", "porte", "Tür", "porta", "门", "ドア", "문", "باب", "दरवाज़ा", "pinto"] },
+  { id: "window", cat: "obj", ic: "🪟", w: ["ventana", "window", "janela", "fenêtre", "Fenster", "finestra", "窗户", "まど", "창문", "نافذة", "खिड़की", "bintana"] },
+  { id: "bed", cat: "obj", ic: "🛏️", w: ["cama", "bed", "cama", "lit", "Bett", "letto", "床", "ベッド", "침대", "سرير", "बिस्तर", "kama"] },
+  { id: "chair", cat: "obj", ic: "🪑", w: ["silla", "chair", "cadeira", "chaise", "Stuhl", "sedia", "椅子", "いす", "의자", "كرسي", "कुर्सी", "silya"] },
+  { id: "table", cat: "obj", ic: "svg:table", w: ["mesa", "table", "mesa", "table", "Tisch", "tavolo", "桌子", "テーブル", "식탁", "طاولة", "मेज़", "mesa"] },
+  { id: "sun", cat: "obj", ic: "☀️", w: ["sol", "sun", "sol", "soleil", "Sonne", "sole", "太阳", "たいよう", "해", "شمس", "सूरज", "araw"] },
+  { id: "moon", cat: "obj", ic: "🌙", w: ["luna", "moon", "lua", "lune", "Mond", "luna", "月亮", "つき", "달", "قمر", "चाँद", "buwan"] },
+  { id: "star", cat: "obj", ic: "⭐", w: ["estrella", "star", "estrela", "étoile", "Stern", "stella", "星星", "ほし", "별", "نجمة", "तारा", "bituin"] },
+  { id: "tree", cat: "obj", ic: "🌳", w: ["árbol", "tree", "árvore", "arbre", "Baum", "albero", "树", "き", "나무", "شجرة", "पेड़", "puno"] },
+  { id: "flower", cat: "obj", ic: "🌷", w: ["flor", "flower", "flor", "fleur", "Blume", "fiore", "花", "おはな", "꽃", "زهرة", "फूल", "bulaklak"] },
+  { id: "car", cat: "obj", ic: "🚗", w: ["carro", "car", "carro", "voiture", "Auto", "macchina", "汽车", "くるま", "자동차", "سيارة", "कार", "kotse"] },
+  { id: "bus", cat: "obj", ic: "🚌", w: ["autobús", "bus", "ônibus", "bus", "Bus", "autobus", "公交车", "バス", "버스", "حافلة", "बस", "bus"] },
+  { id: "train", cat: "obj", ic: "🚂", w: ["tren", "train", "trem", "train", "Zug", "treno", "火车", "でんしゃ", "기차", "قطار", "रेलगाड़ी", "tren"] },
+  { id: "airplane", cat: "obj", ic: "✈️", w: ["avión", "airplane", "avião", "avion", "Flugzeug", "aereo", "飞机", "ひこうき", "비행기", "طائرة", "हवाई जहाज़", "eroplano"] },
+  { id: "boat", cat: "obj", ic: "⛵", w: ["barco", "boat", "barco", "bateau", "Boot", "barca", "小船", "ボート", "배", "قارب", "नाव", "bangka"] },
+  { id: "shoes", cat: "obj", ic: "👞", w: ["zapatos", "shoes", "sapatos", "chaussures", "Schuhe", "scarpe", "鞋子", "くつ", "신발", "حذاء", "जूते", "sapatos"] },
+  { id: "shirt", cat: "obj", ic: "👕", w: ["camisa", "shirt", "camiseta", "t-shirt", "T-Shirt", "maglietta", "T恤", "Tシャツ", "티셔츠", "قميص", "कमीज़", "kamiseta"] },
+  { id: "pants", cat: "obj", ic: "👖", w: ["pantalón", "pants", "calça", "pantalon", "Hose", "pantaloni", "裤子", "ズボン", "바지", "بنطال", "पैंट", "pantalon"] },
+  { id: "school", cat: "obj", ic: "🏫", w: ["escuela", "school", "escola", "école", "Schule", "scuola", "学校", "がっこう", "학교", "مدرسة", "स्कूल", "paaralan"] },
+  { id: "book", cat: "obj", ic: "📚", w: ["libro", "book", "livro", "livre", "Buch", "libro", "书", "ほん", "책", "كتاب", "किताब", "aklat"] },
+  { id: "ball", cat: "obj", ic: "⚽", w: ["pelota", "ball", "bola", "balle", "Ball", "palla", "球", "ボール", "공", "كرة", "गेंद", "bola"] },
+  { id: "phone", cat: "obj", ic: "📱", w: ["teléfono", "phone", "telefone", "téléphone", "Telefon", "telefono", "电话", "でんわ", "전화", "هاتف", "फ़ोन", "telepono"] },
+  { id: "light", cat: "obj", ic: "💡", w: ["luz", "light", "luz", "lumière", "Licht", "luce", "灯", "でんき", "불", "ضوء", "बत्ती", "ilaw"] }
+];
 (function () {
 "use strict";
 var KEY = "aprendoJugandoV2";
@@ -2155,6 +2316,7 @@ var GAMES = [
   { id: "dividir", k: "g_div", ic: "➗", c: "c-rose", kind: "div", n: 0 },
   { id: "grupos", k: "g_grp", ic: "🧺", c: "c-sun", kind: "grp", n: 8 },
   { id: "frases", k: "g_aac", ic: "💬", c: "c-sky", kind: "aac", n: 0, learnKey: "free", learnIc: "🗣️" },
+  { id: "idiomas", k: "g_lang", ic: "🌐", c: "c-lilac", kind: "lang" },
   { id: "rutinas", k: "g_rut", ic: "🪥", c: "c-mint", kind: "rut", n: 0, learnKey: "steps", learnIc: "👣" },
   { id: "calma", k: "g_calm", ic: "🌿", c: "c-lilac", kind: "calm", n: 0 },
   { id: "casa", k: "g_house", ic: "🏠", c: "c-sun", kind: "voc", data: V_HOUSE },
@@ -2187,7 +2349,7 @@ var GAMES = [
 ];
 GAMES.forEach(function (g) { if (g.data) g.n = g.data.length; });
 var SECTIONS = [
-  { k: "sec_talk", ic: "🗣️", g: ["pedir", "repetir", "frases"] },
+  { k: "sec_talk", ic: "🗣️", g: ["pedir", "repetir", "frases", "idiomas"] },
   { k: "sec_plan", ic: "🗓️", g: ["primero", "reloj", "cuentos"] },
   { k: "sec_num", ic: "🔢", g: ["numeros", "sumas", "restas", "multiplicar", "dividir"] },
   { k: "sec_world", ic: "🌍", g: ["casa", "afuera", "inout", "donde", "clima", "animales", "vehiculos", "oficios"] },
@@ -3996,6 +4158,7 @@ function s5Texts(NAME) {
   for (var n = 1; n <= 10; n++) P(tmText(n));
   L().praise.forEach(P);
   if (typeof s6Texts === "function") s6Texts().forEach(P);
+  if (typeof s8Texts === "function") s8Texts().forEach(P);
   REP.forEach(function (lvl) { lvl.forEach(function (r) { P(cap(rowText(r))); }); });
   FB.forEach(function (r, i) { P(fbLabel(i)); });
   REQ_SAY.forEach(function (r) { P(r[lix()]); }); REQ.forEach(function (r) { P(rowText(r)); });
@@ -4808,11 +4971,264 @@ function s7Texts() {
   ["pickLv", "paintIntro", "paintRain", "g_paint", "qLetLower", "qLetUpper"].forEach(function (k) { P(t(k, { x: "A" })); });
   PAINT_ORDER.forEach(function (id) { P(cap(paintName(id))); });
   for (var n = 1; n <= 10; n++) { P(t("level", { n: n })); P(t("levelUp", { n: n })); }
+  if (typeof s8Texts === "function") s8Texts().forEach(P);
+  return o;
+}
+
+/* ======================= v1.3: Idiomas — learn a second language ======================= */
+var LANG8_LOG = [];
+var clipVoiceLang = null;
+var _clipNext8 = clipNext, _clipTts8 = clipTts;
+clipNext = function (tok) {
+  var p = clipQ[0];
+  clipVoiceLang = (p && p.lang) ? p.lang : S.lang;
+  return _clipNext8(tok);
+};
+clipTts = function (text, next) {
+  var lang = clipVoiceLang || S.lang;
+  if (!synth) return next(0);
+  var f = findVoice(lang); if (f.known && !f.has) return next(0);
+  var cb = function () { clearTimeout(w); next(60); }, w = setTimeout(cb, 1500 + String(text).length * 120);
+  try { var u = mkUtt(text, f.v); u.onend = cb; u.onerror = cb; if (synth.paused) synth.resume(); synth.speak(u); } catch (e) { cb(); }
+};
+function useClipsLang(lang) {
+  return !!(CLIP_BASE && CLIPS[lang] && PACK[lang] && PACK[lang].bad < 3 && !(S.vpick && S.vpick[lang]));
+}
+function speakLang(text, lang, queue) {
+  if (!text || !S.s.voice) return;
+  LANG8_LOG.push({ t: String(text), lang: lang });
+  loadClips(lang);
+  var has = function (k) { return !!(useClipsLang(lang) && CLIPS[lang] && CLIPS[lang][k]); };
+  var plan = CLIPCORE.plan(String(text), has, "");
+  if (!queue) { clipStop(); if (synth) try { synth.cancel(); } catch (e) {} }
+  plan.forEach(function (p) { p.lang = lang; clipQ.push(p); });
+  if (!clipBusy) clipNext(clipTok);
+}
+
+function defaultTgt() { return S.lang === "es" ? "en" : "es"; }
+function tgtLang() {
+  var x = S.tgt;
+  if (!x || !TR[x] || x === S.lang) return defaultTgt();
+  return x;
+}
+function setTgt(code) {
+  if (!TR[code] || code === S.lang) return false;
+  S.tgt = code; save(); loadClips(code); return true;
+}
+function langNameIn(app, code) {
+  var names = LANG8_NAMES[app] || LANG8_NAMES.es, i = LO.indexOf(code);
+  return (i >= 0 && names[i]) ? names[i] : (langInfo(code).name || code);
+}
+function langById(id) {
+  for (var i = 0; i < LANG8.length; i++) if (LANG8[i].id === id) return LANG8[i];
+  return null;
+}
+function langWord(row, lang) {
+  if (typeof row === "string") row = langById(row);
+  if (!row) return "";
+  var i = LO.indexOf(lang); if (i < 0) i = 0;
+  return String(row.w[i] || row.w[0] || "").split("|")[0];
+}
+function langNorm(s) { return CLIPCORE.norm(s); }
+function langUnlock(level) {
+  var n = [12, 20, 36, 48, 60, 72, 84, 92, 100, LANG8.length][Math.max(0, Math.min(10, level) - 1)] || LANG8.length;
+  return LANG8.slice(0, n);
+}
+function langIcon(row) {
+  if (row.col) return '<span class="langsw" style="background:' + row.col + '" aria-hidden="true"></span>';
+  return '<span class="langic">' + icHTML(row.ic) + "</span>";
+}
+function langWordsHTML(row, big) {
+  var tw = langWord(row, tgtLang()), hw = langWord(row, S.lang);
+  var same = langNorm(tw) === langNorm(hw);
+  var h = '<span class="langw">';
+  h += '<span class="tgt">' + esc(tw) + "</span>";
+  if (!same) h += '<span class="home">' + esc(hw) + "</span>";
+  return h + "</span>";
+}
+function langSayPair(row) {
+  var tw = langWord(row, tgtLang()), hw = langWord(row, S.lang);
+  var same = langNorm(tw) === langNorm(hw);
+  setBubble(same ? tw : tw + " — " + hw);
+  LANG8_LOG = [];
+  speakLang(tw, tgtLang(), false);
+  if (!same) speakLang(hw, S.lang, true);
+}
+function langPickerHTML() {
+  var cur = tgtLang(), h = '<div class="langpick" id="langpick" role="group" aria-label="' + esc(t("langPick")) + '">';
+  LO.forEach(function (code) {
+    if (code === S.lang) return;
+    var L = langInfo(code);
+    h += '<button type="button" class="lpb" data-tgt="' + code + '" aria-pressed="' + (code === cur) + '"><span class="fl" aria-hidden="true">' + L.flag + "</span><span>" + esc(langNameIn(S.lang, code)) + "</span></button>";
+  });
+  return h + "</div>";
+}
+function bindLangHero() {
+  var replay = function () { sfx("tap"); langReplay(); };
+  var m = document.getElementById("mascot"), b = document.getElementById("bubble");
+  if (m) m.addEventListener("click", replay);
+  if (b) b.addEventListener("click", replay);
+  setBubble(V.bubble);
+}
+function bindLangPick(g) {
+  onAll("[data-tgt]", function (e) {
+    var code = e.currentTarget.getAttribute("data-tgt");
+    if (!setTgt(code)) return;
+    sfx("tap");
+    if (V.mode === "learn") {
+      renderLangLearn(g, true);
+      LANG8_LOG = [];
+      speakLang(langNameIn(S.lang, code), S.lang, false);
+      var row = langById(V.langSel);
+      if (row) {
+        var tw = langWord(row, tgtLang()), hw = langWord(row, S.lang);
+        speakLang(tw, tgtLang(), true);
+        if (langNorm(tw) !== langNorm(hw)) speakLang(hw, S.lang, true);
+        setBubble(langNorm(tw) === langNorm(hw) ? tw : tw + " — " + hw);
+      }
+    } else renderLangQuiz(g, true);
+  });
+}
+function langReplay() {
+  var g = V.game;
+  if (!g || g.kind !== "lang") { speak(V.bubble); return; }
+  if (V.mode === "learn" && V.langSel) { var row = langById(V.langSel); if (row) return langSayPair(row); }
+  if (V.mode === "play" && V.q && V.q.row) {
+    speakLang(langWord(V.q.row, tgtLang()), tgtLang(), false);
+    return;
+  }
+  speak(V.bubble);
+}
+
+S5.lang = function (g) {
+  loadClips(tgtLang());
+  if (V.mode === "learn") return renderLangLearn(g);
+  return renderLangQuiz(g);
+};
+
+function renderLangLearn(g, keep) {
+  var pool = langUnlock(lv(g.id).level), ids = pool.map(function (r) { return r.id; });
+  if (!keep || !V.langSee || !V.langSee.length) {
+    var n = Math.min(6, ids.length), see = [], i;
+    for (i = 0; i < n; i++) see.push(bagTake("langL:" + S.lang + ":" + tgtLang() + ":" + lv(g.id).level, ids));
+    V.langSee = see;
+    if (!V.langSel || see.indexOf(V.langSel) < 0) V.langSel = see[0];
+  }
+  if (V.langSel && V.langSee.indexOf(V.langSel) < 0) V.langSee[0] = V.langSel;
+  var intro = t("langIntro", { x: langNameIn(S.lang, tgtLang()), y: langNameIn(S.lang, S.lang) });
+  var h = topHTML(g) + langPickerHTML() + heroHTML(true);
+  h += '<div class="langgrid" id="langgrid">';
+  V.langSee.forEach(function (id) {
+    var row = langById(id), on = id === V.langSel;
+    h += '<button type="button" class="langcard" data-wid="' + id + '" aria-pressed="' + on + '" aria-label="' + esc(langWord(row, S.lang)) + '">' + langIcon(row) + (on ? langWordsHTML(row, true) : '<span class="langw"></span>') + "</button>";
+  });
+  h += "</div>";
+  h += '<div class="lnav"><button type="button" class="big primary" id="nx">' + esc(t("next")) + "</button></div>";
+  screenEl.innerHTML = h;
+  bindModes(); bindLangPick(g);
+  V.bubble = intro;
+  bindLangHero();
+  onAll("[data-wid]", function (e) {
+    var id = e.currentTarget.getAttribute("data-wid");
+    V.langSel = id; sfx("tap");
+    var row = langById(id);
+    /* update labels without rebuilding the spoken queue mid-tap */
+    var cards = screenEl.querySelectorAll(".langcard");
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i], wid = c.getAttribute("data-wid"), r = langById(wid);
+      c.setAttribute("aria-pressed", wid === id);
+      var lab = c.querySelector(".langw");
+      if (lab) lab.outerHTML = wid === id ? langWordsHTML(r, true) : '<span class="langw"></span>';
+    }
+    if (row) langSayPair(row);
+  });
+  on("nx", "click", function () { sfx("tap"); V.langSel = null; V.langSee = null; renderLangLearn(g); });
+  if (!keep) {
+    var row0 = langById(V.langSel);
+    if (row0) langSayPair(row0);
+    else speak(intro);
+  }
+}
+
+function renderLangQuiz(g, keepPrompt) {
+  var pool = langUnlock(lv(g.id).level), k = nChoices(g);
+  if (k > pool.length) k = pool.length;
+  var ids = pool.map(function (r) { return r.id; });
+  var correct = bagTake("langQ:" + S.lang + ":" + tgtLang() + ":" + lv(g.id).level, ids);
+  var row = langById(correct), tw = langWord(row, tgtLang());
+  var rest = ids.filter(function (id) {
+    if (id === correct) return false;
+    return langNorm(langWord(id, tgtLang())) !== langNorm(tw);
+  });
+  var opts = [correct];
+  while (opts.length < k && rest.length) {
+    var d = bagTake("langD:" + S.lang + ":" + tgtLang() + ":" + correct, rest);
+    if (!d || opts.indexOf(d) >= 0) {
+      rest = rest.filter(function (id) { return opts.indexOf(id) < 0; });
+      if (!rest.length) break;
+      d = rest[0];
+    }
+    opts.push(d);
+    rest = rest.filter(function (id) { return opts.indexOf(id) < 0; });
+  }
+  opts = shuffle(opts);
+  V.answered = false; V.wrong = 0; V.qn++;
+  V.q = { correct: correct, opts: opts, row: row, prompt: t("langListen") };
+  V.last = correct;
+  var h = topHTML(g) + langPickerHTML() + heroHTML(true);
+  h += '<div class="choices n' + opts.length + '" id="choices">';
+  opts.forEach(function (id) {
+    var r = langById(id);
+    h += '<button type="button" class="choice" data-wid="' + id + '" aria-label="' + esc(langWord(r, S.lang)) + '">' + langIcon(r) + '<span class="langwords" hidden></span></button>';
+  });
+  h += '</div><button type="button" class="big primary next" id="nx" hidden>' + esc(t("next")) + "</button>";
+  screenEl.innerHTML = h;
+  bindModes(); bindLangPick(g);
+  V.bubble = V.q.prompt;
+  bindLangHero();
+  onAll("[data-wid]", onLangChoice);
+  on("nx", "click", function () { sfx("tap"); renderLangQuiz(g); });
+  if (!keepPrompt) {
+    LANG8_LOG = [];
+    speakLang(V.q.prompt, S.lang, false);
+    speakLang(tw, tgtLang(), true);
+  } else {
+    speakLang(tw, tgtLang(), false);
+  }
+}
+function onLangChoice(e) {
+  if (V.answered) return;
+  var btn = e.currentTarget, id = btn.getAttribute("data-wid"), g = V.game;
+  if (id === V.q.correct) {
+    V.answered = true; btn.classList.add("yes");
+    var others = screenEl.querySelectorAll(".choice:not(.yes)"); for (var i = 0; i < others.length; i++) others[i].classList.add("no");
+    var lab = btn.querySelector(".langwords");
+    if (lab) { lab.hidden = false; lab.innerHTML = langWordsHTML(V.q.row, false); }
+    sfx("yes"); dance(); sparkle(btn);
+    langSayPair(V.q.row);
+    speakLang(praiseText(), S.lang, true);
+    logAnswer(g, true);
+    reward(g, 1, 1);
+    var nx = document.getElementById("nx"); if (nx) nx.hidden = false;
+  } else {
+    V.wrong++; btn.classList.add("no"); sfx("soft"); logAnswer(g, false);
+    speakLang(t("tryAgain"), S.lang, false);
+    speakLang(langWord(V.q.row, tgtLang()), tgtLang(), true);
+    if (V.wrong >= 2) { var c = screenEl.querySelector('.choice[data-wid="' + V.q.correct + '"]'); if (c) c.classList.add("hint"); }
+  }
+}
+
+function s8Texts() {
+  var o = [], P = function (x) { if (x) o.push(String(x)); };
+  P(t("g_lang")); P(t("langPick")); P(t("langListen"));
+  P(t("langIntro", { x: langNameIn(S.lang, defaultTgt()), y: langNameIn(S.lang, S.lang) }));
+  LO.forEach(function (code) { P(langNameIn(S.lang, code)); });
+  LANG8.forEach(function (row) { P(langWord(row, S.lang)); });
   return o;
 }
 window.AJ = { S: S, V: V, clipPlan: function (x) { return CLIPCORE.plan(x, clipHas, S.name || ""); }, clipsReady: function (l) { return !!CLIPS[l || S.lang]; }, pack: function (l) { var P = PACK[l || S.lang]; return P ? { parts: P.parts.length, loaded: P.buf.filter(Boolean).length, bad: P.bad, clips: Object.keys(CLIPS[l || S.lang]).length } : null; }, useClips: function () { return useClips(); }, voiceFor: findVoice, setLang: function (c) { if (TR[c]) { S.lang = c; save(); applyLang(); route(); } }, save: save, home: renderHome, openGame: openGame, stickers: renderStickers, settings: renderSettings, report: renderReport, LOG: function () { return LOG; },
   /* hooks for future games (Frases, Rutinas): data stays in localStorage only */
-  logWord: function (w) { logCount("w", w); }, logSentence: function (s) { logCount("s", s); }, logRoutine: function (i) { logCount("r", i); }, s5Texts: s5Texts, s6Texts: s6Texts, s7Texts: s7Texts, bagTake: bagTake, MAX_LV: MAX_LV, famEdit: function () { renderFamEdit(); } };
+  logWord: function (w) { logCount("w", w); }, logSentence: function (s) { logCount("s", s); }, logRoutine: function (i) { logCount("r", i); }, s5Texts: s5Texts, s6Texts: s6Texts, s7Texts: s7Texts, s8Texts: s8Texts, bagTake: bagTake, MAX_LV: MAX_LV, LANG8: LANG8, tgtLang: tgtLang, speakLang: speakLang, defaultTgt: defaultTgt, LANG8_LOG: function () { return LANG8_LOG; }, famEdit: function () { renderFamEdit(); } };
 boot();
 })();
 
